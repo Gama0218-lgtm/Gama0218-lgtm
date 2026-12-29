@@ -12,6 +12,7 @@ import ExternalSourcesTab from "./ExternalSourcesTab";
 import RemediationTasksTab from "./RemediationTasksTab";
 import BugFixRoadmapTab from "./BugFixRoadmapTab";
 import OmegaCLSTrendTab from "./OmegaCLSTrendTab";
+import ResearchHubTab from "./ResearchHubTab";
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("gates");
@@ -112,6 +113,7 @@ export default function Dashboard() {
         {activeTab === "tasks" && <RemediationTasksTab manuscript={manuscript} />}
         {activeTab === "roadmap" && <BugFixRoadmapTab manuscript={manuscript} />}
         {activeTab === "omegacls" && <OmegaCLSTrendTab />}
+        {activeTab === "research" && <ResearchHubTab />}
       </div>
 
       <footer className="dashboard-footer">

@@ -1,0 +1,11 @@
+{
+  "disable_ai": false,
+  "show_edit_predictions": true,
+  "edit_predictions_disabled_in": [],
+  "format_on_save": "on",
+  "preferred_line_length": 100,
+  "soft_wrap": "editor_width",
+  "terminal": {
+    "font_size": 14
+  }
+}

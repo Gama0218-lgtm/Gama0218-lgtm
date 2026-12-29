@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Research: Start dashboard",
+    "command": "npm",
+    "args": ["run", "dev", "--", "--host", "127.0.0.1"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Research: Build dashboard",
+    "command": "npm",
+    "args": ["run", "build"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Research: Run lint",
+    "command": "npm",
+    "args": ["run", "lint"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Research: Show repository status",
+    "command": "git",
+    "args": ["status", "--short", "--branch"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

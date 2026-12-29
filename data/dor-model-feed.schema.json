@@ -2,13 +2,13 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/Gama0218-lgtm/Gama0218-lgtm/main/data/dor-model-feed.schema.json",
   "title": "DOR Model Feed",
-  "description": "JSON Schema (draft-07) for the California Department of Rehabilitation (DOR) San Marcos / San Diego District case feed, budget metrics, KPIs, stakeholders, deadlines, and social listening configuration.",
+  "description": "JSON Schema (draft-07) for the California Department of Rehabilitation (DOR) San Marcos / San Diego District case feed, 3-year Item 5160 budget metrics, verified executive & branch directories, KPIs, stakeholders, deadlines, and social listening configuration.",
   "type": "object",
   "properties": {
     "feed_version": {
       "type": "string",
       "description": "Semantic version of the DOR model feed payload",
-      "example": "1.0.0"
+      "example": "1.1.0"
     },
     "generated": {
       "type": "string",
@@ -17,7 +17,7 @@
     },
     "sources": {
       "type": "array",
-      "description": "Primary evidence and data sources feeding this model",
+      "description": "Primary evidence and official data sources feeding this model",
       "items": {
         "type": "object",
         "properties": {
@@ -33,14 +33,38 @@
     },
     "metrics": {
       "type": "object",
-      "description": "DOR budget, expenditure, payment timeliness, and stipend metrics",
+      "description": "DOR Item 5160 3-year budget, expenditure, Order of Selection, payment timeliness, and stipend metrics",
       "properties": {
+        "fy2024_25_total_expenditure_usd": { "type": ["number", "null"] },
+        "fy2024_25_vr_usd": { "type": ["number", "null"] },
+        "fy2024_25_independent_living_usd": { "type": ["number", "null"] },
+        "fy2024_25_federal_trust_0890_usd": { "type": ["number", "null"] },
+        "fy2024_25_general_fund_0001_usd": { "type": ["number", "null"] },
+        "fy2024_25_positions": { "type": ["number", "null"] },
+        "fy2025_26_jan_proposed_total_usd": { "type": ["number", "null"] },
+        "fy2025_26_jan_proposed_federal_0890_usd": { "type": ["number", "null"] },
+        "fy2025_26_enacted_revised_total_usd": { "type": ["number", "null"] },
+        "fy2025_26_enacted_revised_vr_usd": { "type": ["number", "null"] },
+        "fy2025_26_enacted_revised_federal_0890_usd": { "type": ["number", "null"] },
+        "fy2025_26_federal_authority_swing_usd": { "type": ["number", "null"] },
+        "fy2025_26_general_fund_0001_usd": { "type": ["number", "null"] },
+        "fy2025_26_positions": { "type": ["number", "null"] },
         "fy2026_27_total_expenditure_usd": { "type": ["number", "null"] },
         "fy2026_27_vr_usd": { "type": ["number", "null"] },
         "fy2026_27_independent_living_usd": { "type": ["number", "null"] },
         "fy2026_27_federal_usd": { "type": ["number", "null"] },
         "fy2026_27_general_fund_usd": { "type": ["number", "null"] },
+        "fy2026_27_reimbursements_0995_usd": { "type": ["number", "null"] },
+        "fy2026_27_ddtp_0483_usd": { "type": ["number", "null"] },
+        "fy2026_27_vending_stand_0600_usd": { "type": ["number", "null"] },
+        "fy2026_27_bcp_other_funds_add_usd": { "type": ["number", "null"] },
+        "fy2026_27_bcp_positions_added": { "type": ["number", "null"] },
+        "fy2026_27_positions": { "type": ["number", "null"] },
         "new_plans_2026_27": { "type": ["integer", "null"] },
+        "order_of_selection_effective_date": { "type": ["string", "null"] },
+        "order_of_selection_open_categories": { "type": ["string", "null"] },
+        "order_of_selection_job_retention_exemption_elected": { "type": ["boolean", "null"] },
+        "order_of_selection_signed_ipe_exempt": { "type": ["boolean", "null"] },
         "late_or_unpaid_payments_2025": { "type": ["string", "null"] },
         "late_or_unpaid_payments_2026": { "type": ["string", "null"] },
         "stipend_unresolved_usd": { "$ref": "#/definitions/VerifiedAmountOrNumber" },
@@ -50,20 +74,36 @@
         "mark_merkel_sanctions": { "type": ["string", "number", "object", "null"] }
       }
     },
-    "case_kpis": {
-      "$ref": "#/definitions/CaseKPIs"
+    "case_kpis": { "$ref": "#/definitions/CaseKPIs" },
+    "kpis": { "$ref": "#/definitions/CaseKPIs" },
+    "dor_executives_verified": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "division": { "type": "string" },
+          "source": { "type": "string" },
+          "status": { "type": "string", "enum": ["confirmed", "probable", "unverified"] },
+          "notes": { "type": "string" }
+        },
+        "required": ["name", "role", "status"]
+      }
     },
-    "kpis": {
-      "$ref": "#/definitions/CaseKPIs"
-    },
-    "meta": {
-      "type": "object",
-      "properties": {
-        "generated": { "type": "string", "format": "date-time" },
-        "version": { "type": "string" },
-        "case_id": { "type": "string" },
-        "branch": { "type": "string" },
-        "district": { "type": "string" }
+    "local_offices_verified": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "office": { "type": "string" },
+          "address": { "type": "string" },
+          "phone": { "type": "string" },
+          "district_administrator": { "type": "string" },
+          "case_contacts": { "type": "array", "items": { "type": "string" } },
+          "published_staff": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["office", "address", "phone"]
       }
     },
     "stakeholders": {
@@ -74,10 +114,7 @@
           "name": { "type": "string" },
           "entity": { "type": "string" },
           "role": { "type": "string" },
-          "priority": {
-            "type": "string",
-            "enum": ["P0", "P1", "P2", "P3"]
-          },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
           "lever": { "type": "string" },
           "leverage": { "type": "string" },
           "contact_method": { "type": "string" },
@@ -107,173 +144,33 @@
     },
     "uncertainties": {
       "type": "array",
-      "description": "Explicitly unverified or unestablished claims held pending CPRA / primary records",
       "items": { "type": "string" }
     },
     "social_listening": {
       "type": "object",
       "properties": {
-        "keywords": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "topics": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "feeds": {
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "topics": { "type": "array", "items": { "type": "string" } },
+        "official_accounts": {
           "type": "array",
           "items": {
             "type": "object",
             "properties": {
-              "source": { "type": "string" },
-              "query": { "type": "string" },
-              "last_checked": { "type": "string", "format": "date-time" }
+              "platform": { "type": "string" },
+              "handle": { "type": "string" },
+              "url": { "type": "string" },
+              "followers_approx": { "type": "integer" }
             }
           }
-        }
+        },
+        "feeds": { "type": "array", "items": { "type": "object" } }
       },
       "required": ["keywords", "topics", "feeds"]
     },
-    "evidence": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "date": { "type": "string", "format": "date" },
-          "what_happened": { "type": "string" },
-          "side": {
-            "type": "string",
-            "enum": ["Helps you", "Helps DOR", "Neutral"]
-          },
-          "issue": { "type": "string" },
-          "evidence_strength": {
-            "type": "string",
-            "enum": ["CONFIRMED", "PROBABLE", "UNVERIFIED", "DO NOT USE"]
-          },
-          "source": { "type": "string" },
-          "who": { "type": "string" }
-        },
-        "required": ["date", "issue", "evidence_strength"]
-      }
-    },
-    "violations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "no": { "type": "integer" },
-          "date": { "type": "string", "format": "date" },
-          "event": { "type": "string" },
-          "type_of_conduct": { "type": "string" },
-          "law": { "type": "string" },
-          "area_of_law": { "type": "string" },
-          "who_acted": { "type": "string" },
-          "evidence": {
-            "type": "string",
-            "enum": ["CONFIRMED", "PROBABLE", "UNVERIFIED"]
-          },
-          "strength": { "type": "string" },
-          "route": { "type": "string" },
-          "last_safe_date": { "type": "string", "format": "date" }
-        },
-        "required": ["no", "date", "event", "evidence"]
-      }
-    },
-    "response_clocks": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "dor_duty": { "type": "string" },
-          "result": {
-            "type": "string",
-            "enum": ["No response found", "No notice found", "Response found", "Notice found", "Partial"]
-          },
-          "time_allowed": { "type": "string" },
-          "what_happened": { "type": "string" },
-          "dor_can_say": { "type": "string" },
-          "next_step": { "type": "string" },
-          "rule": { "type": "string" }
-        },
-        "required": ["dor_duty", "result"]
-      }
-    },
-    "patterns": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "pattern_tested": { "type": "string" },
-          "result": { "type": "string" },
-          "count_in_file": { "type": "string" },
-          "dor_can_say": { "type": "string" },
-          "shown_beyond_case": { "type": "string" },
-          "rule": { "type": "string" },
-          "record_to_settle": { "type": "string" }
-        },
-        "required": ["pattern_tested", "result"]
-      }
-    },
-    "ada_issues": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": { "type": "string", "pattern": "^ADA-\\d{3}$" },
-          "issue": { "type": "string" },
-          "status": {
-            "type": "string",
-            "enum": ["open", "closed", "pending"]
-          },
-          "law": { "type": "string" },
-          "evidence": { "type": "string" }
-        },
-        "required": ["id", "issue", "status"]
-      }
-    },
-    "personnel": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "name": { "type": "string" },
-          "role": { "type": "string" },
-          "entity": { "type": "string" },
-          "approval_authority": { "type": "string" },
-          "management_notice_sent": { "type": "boolean" },
-          "notes": { "type": "string" }
-        },
-        "required": ["role", "entity"]
-      }
-    },
-    "stipends": {
-      "type": "object",
-      "properties": {
-        "total_approved_usd": { "type": "number" },
-        "total_paid_usd": { "type": "number" },
-        "total_unpaid_usd": { "type": "number" },
-        "entries": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "period": { "type": "string" },
-              "approved_usd": { "type": "number" },
-              "paid_usd": { "type": "number" },
-              "shortfall_usd": { "type": "number" },
-              "status": {
-                "type": "string",
-                "enum": ["paid", "partial", "unpaid", "disputed"]
-              }
-            },
-            "required": ["period", "approved_usd", "paid_usd", "status"]
-          }
-        }
-      }
-    },
     "api_spec": { "type": "string" },
-    "schema": { "type": "string" }
+    "schema": { "type": "string" },
+    "relational_graph": { "type": "string" },
+    "neo4j_cypher": { "type": "string" }
   },
   "definitions": {
     "VerifiedAmountOrNumber": {

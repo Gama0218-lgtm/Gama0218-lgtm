@@ -1,10 +1,61 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "dor-model-feed.schema.json",
-  "title": "DOR Case Feed",
-  "description": "Schema for the DOR evidence and analytics feed",
+  "$id": "https://raw.githubusercontent.com/Gama0218-lgtm/Gama0218-lgtm/main/data/dor-model-feed.schema.json",
+  "title": "DOR Model Feed",
+  "description": "JSON Schema (draft-07) for the California Department of Rehabilitation (DOR) San Marcos / San Diego District case feed, budget metrics, KPIs, stakeholders, deadlines, and social listening configuration.",
   "type": "object",
   "properties": {
+    "feed_version": {
+      "type": "string",
+      "description": "Semantic version of the DOR model feed payload",
+      "example": "1.0.0"
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when the feed was generated"
+    },
+    "sources": {
+      "type": "array",
+      "description": "Primary evidence and data sources feeding this model",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "status": {
+            "type": "string",
+            "enum": ["downloaded", "auth_required", "pending", "unavailable"]
+          }
+        },
+        "required": ["name", "url", "status"]
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "DOR budget, expenditure, payment timeliness, and stipend metrics",
+      "properties": {
+        "fy2026_27_total_expenditure_usd": { "type": ["number", "null"] },
+        "fy2026_27_vr_usd": { "type": ["number", "null"] },
+        "fy2026_27_independent_living_usd": { "type": ["number", "null"] },
+        "fy2026_27_federal_usd": { "type": ["number", "null"] },
+        "fy2026_27_general_fund_usd": { "type": ["number", "null"] },
+        "new_plans_2026_27": { "type": ["integer", "null"] },
+        "late_or_unpaid_payments_2025": { "type": ["string", "null"] },
+        "late_or_unpaid_payments_2026": { "type": ["string", "null"] },
+        "stipend_unresolved_usd": { "$ref": "#/definitions/VerifiedAmountOrNumber" },
+        "stipend_paid_usd": { "$ref": "#/definitions/VerifiedAmountOrNumber" },
+        "san_marcos_branch_allocation_usd": { "type": ["number", "null"] },
+        "returned_funds_usd": { "type": ["number", "null"] },
+        "mark_merkel_sanctions": { "type": ["string", "number", "object", "null"] }
+      }
+    },
+    "case_kpis": {
+      "$ref": "#/definitions/CaseKPIs"
+    },
+    "kpis": {
+      "$ref": "#/definitions/CaseKPIs"
+    },
     "meta": {
       "type": "object",
       "properties": {
@@ -13,27 +64,76 @@
         "case_id": { "type": "string" },
         "branch": { "type": "string" },
         "district": { "type": "string" }
-      },
-      "required": ["generated", "version"]
+      }
     },
-    "kpis": {
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "entity": { "type": "string" },
+          "role": { "type": "string" },
+          "priority": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "P3"]
+          },
+          "lever": { "type": "string" },
+          "leverage": { "type": "string" },
+          "contact_method": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["not_contacted", "contacted", "responded", "escalated"]
+          }
+        },
+        "required": ["entity", "role", "priority", "status"]
+      }
+    },
+    "deadlines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "action": { "type": "string" },
+          "why": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "done", "overdue", "watching"]
+          }
+        },
+        "required": ["date", "action", "status"]
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "description": "Explicitly unverified or unestablished claims held pending CPRA / primary records",
+      "items": { "type": "string" }
+    },
+    "social_listening": {
       "type": "object",
       "properties": {
-        "total_evidence": { "type": "integer" },
-        "confirmed": { "type": "integer" },
-        "probable": { "type": "integer" },
-        "unverified": { "type": "integer" },
-        "do_not_use": { "type": "integer" },
-        "total_violations": { "type": "integer" },
-        "open_ada_issues": { "type": "integer" },
-        "total_ada_issues": { "type": "integer" },
-        "unpaid_stipends_usd": { "type": "number" },
-        "total_stipends_usd": { "type": "number" },
-        "response_clocks_no_response": { "type": "integer" },
-        "response_clocks_no_notice": { "type": "integer" },
-        "staff_tracked": { "type": "integer" },
-        "management_notices": { "type": "integer" }
-      }
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "topics": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "feeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": { "type": "string" },
+              "query": { "type": "string" },
+              "last_checked": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      },
+      "required": ["keywords", "topics", "feeds"]
     },
     "evidence": {
       "type": "array",
@@ -115,22 +215,6 @@
         "required": ["pattern_tested", "result"]
       }
     },
-    "deadlines": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "date": { "type": "string", "format": "date" },
-          "action": { "type": "string" },
-          "why": { "type": "string" },
-          "status": {
-            "type": "string",
-            "enum": ["pending", "done", "overdue", "watching"]
-          }
-        },
-        "required": ["date", "action"]
-      }
-    },
     "ada_issues": {
       "type": "array",
       "items": {
@@ -188,52 +272,66 @@
         }
       }
     },
-    "stakeholders": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "name": { "type": "string" },
-          "entity": { "type": "string" },
-          "role": { "type": "string" },
-          "leverage": { "type": "string" },
-          "contact_method": { "type": "string" },
-          "priority": {
-            "type": "string",
-            "enum": ["P0", "P1", "P2", "P3"]
+    "api_spec": { "type": "string" },
+    "schema": { "type": "string" }
+  },
+  "definitions": {
+    "VerifiedAmountOrNumber": {
+      "oneOf": [
+        { "type": "number" },
+        { "type": "null" },
+        {
+          "type": "object",
+          "properties": {
+            "value": { "type": "number" },
+            "status": {
+              "type": "string",
+              "enum": ["confirmed", "probable", "unverified", "do_not_use"]
+            }
           },
-          "status": {
-            "type": "string",
-            "enum": ["not_contacted", "contacted", "responded", "escalated"]
-          }
-        },
-        "required": ["entity", "role", "priority"]
-      }
+          "required": ["value", "status"]
+        }
+      ]
     },
-    "social_listening": {
+    "CaseKPIs": {
       "type": "object",
       "properties": {
-        "keywords": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "topics": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "feeds": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "source": { "type": "string" },
-              "query": { "type": "string" },
-              "last_checked": { "type": "string", "format": "date-time" }
-            }
-          }
-        }
-      }
+        "total_evidence": { "type": "integer" },
+        "confirmed": { "type": "integer" },
+        "probable": { "type": "integer" },
+        "unverified": { "type": "integer" },
+        "do_not_use": { "type": "integer" },
+        "total_violations": { "type": "integer" },
+        "open_ada_issues": { "type": "integer" },
+        "total_ada_issues": { "type": "integer" },
+        "unpaid_stipends_usd": { "type": "number" },
+        "total_stipends_usd": { "type": "number" },
+        "response_clocks_no_response": { "type": "integer" },
+        "response_clocks_no_notice": { "type": "integer" },
+        "staff_tracked": { "type": "integer" },
+        "management_notices": { "type": "integer" }
+      },
+      "required": [
+        "total_evidence",
+        "confirmed",
+        "probable",
+        "unverified",
+        "do_not_use",
+        "total_violations",
+        "open_ada_issues",
+        "total_ada_issues"
+      ]
     }
   },
-  "required": ["meta", "kpis", "evidence", "violations", "deadlines"]
+  "required": [
+    "feed_version",
+    "generated",
+    "sources",
+    "metrics",
+    "case_kpis",
+    "stakeholders",
+    "deadlines",
+    "uncertainties",
+    "social_listening"
+  ]
 }

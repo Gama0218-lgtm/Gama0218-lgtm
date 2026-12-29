@@ -21,6 +21,7 @@ const GROUPS = [
     label: "Analysis",
     tabs: [
       { id: "omegacls", label: "📈 Ω/CLS Trend", tooltip: "Per-chapter Ω + CLS scores with act bands and dip markers" },
+      { id: "research", label: "🔬 Research", tooltip: "Investigations, evidence, reports, artifacts, and pattern checks" },
     ],
   },
 ];

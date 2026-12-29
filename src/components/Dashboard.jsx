@@ -6,11 +6,13 @@
 
 import React, { useState, useEffect } from "react";
 import TabNav from "./TabNav";
+import SkillsDropdown from "./SkillsDropdown";
 import GateZeroTab from "./GateZeroTab";
 import ExternalSourcesTab from "./ExternalSourcesTab";
 import RemediationTasksTab from "./RemediationTasksTab";
 import BugFixRoadmapTab from "./BugFixRoadmapTab";
 import OmegaCLSTrendTab from "./OmegaCLSTrendTab";
+import ResearchHubTab from "./ResearchHubTab";
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("gates");
@@ -57,9 +59,14 @@ export default function Dashboard() {
   return (
     <div className="dashboard">
       <header className="dashboard-header">
-        <h1>📚 LitCentral v13</h1>
-        <p className="subtitle">Manuscript Audit & Revision Platform</p>
-        <p className="version-note">Gate Zero Normalization | Evidence-Rigor Audit | Task-Driven Revision</p>
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          <div>
+            <h1>📚 LitCentral v13</h1>
+            <p className="subtitle">Manuscript Audit & Revision Platform</p>
+            <p className="version-note">Gate Zero Normalization | Evidence-Rigor Audit | Task-Driven Revision</p>
+          </div>
+          <SkillsDropdown />
+        </div>
       </header>
 
       {manuscript && auditData && (
@@ -106,6 +113,7 @@ export default function Dashboard() {
         {activeTab === "tasks" && <RemediationTasksTab manuscript={manuscript} />}
         {activeTab === "roadmap" && <BugFixRoadmapTab manuscript={manuscript} />}
         {activeTab === "omegacls" && <OmegaCLSTrendTab />}
+        {activeTab === "research" && <ResearchHubTab />}
       </div>
 
       <footer className="dashboard-footer">

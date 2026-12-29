@@ -3,11 +3,26 @@
  * LitCentral v13 + JAMNet — Routed App Entry
  */
 
-import React from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import Dashboard from "./components/Dashboard";
 import JAMSPage from "./pages/JAMSPage";
 import "./App.css";
+import { trackPage } from "./lib/analytics";
+
+const PAGE_NAMES = {
+  "/": "Dashboard",
+  "/jams": "JAMNet",
+};
+
+function RouteTracker() {
+  const location = useLocation();
+  useEffect(() => {
+    const name = PAGE_NAMES[location.pathname] ?? location.pathname;
+    trackPage(name, { path: location.pathname });
+  }, [location.pathname]);
+  return null;
+}
 
 function Home() {
   return (
@@ -39,6 +54,7 @@ function Home() {
 export default function App() {
   return (
     <BrowserRouter>
+      <RouteTracker />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/jams" element={<JAMSPage />} />

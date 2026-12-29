@@ -1,0 +1,239 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dor-model-feed.schema.json",
+  "title": "DOR Case Feed",
+  "description": "Schema for the DOR evidence and analytics feed",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "generated": { "type": "string", "format": "date-time" },
+        "version": { "type": "string" },
+        "case_id": { "type": "string" },
+        "branch": { "type": "string" },
+        "district": { "type": "string" }
+      },
+      "required": ["generated", "version"]
+    },
+    "kpis": {
+      "type": "object",
+      "properties": {
+        "total_evidence": { "type": "integer" },
+        "confirmed": { "type": "integer" },
+        "probable": { "type": "integer" },
+        "unverified": { "type": "integer" },
+        "do_not_use": { "type": "integer" },
+        "total_violations": { "type": "integer" },
+        "open_ada_issues": { "type": "integer" },
+        "total_ada_issues": { "type": "integer" },
+        "unpaid_stipends_usd": { "type": "number" },
+        "total_stipends_usd": { "type": "number" },
+        "response_clocks_no_response": { "type": "integer" },
+        "response_clocks_no_notice": { "type": "integer" },
+        "staff_tracked": { "type": "integer" },
+        "management_notices": { "type": "integer" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "what_happened": { "type": "string" },
+          "side": {
+            "type": "string",
+            "enum": ["Helps you", "Helps DOR", "Neutral"]
+          },
+          "issue": { "type": "string" },
+          "evidence_strength": {
+            "type": "string",
+            "enum": ["CONFIRMED", "PROBABLE", "UNVERIFIED", "DO NOT USE"]
+          },
+          "source": { "type": "string" },
+          "who": { "type": "string" }
+        },
+        "required": ["date", "issue", "evidence_strength"]
+      }
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "no": { "type": "integer" },
+          "date": { "type": "string", "format": "date" },
+          "event": { "type": "string" },
+          "type_of_conduct": { "type": "string" },
+          "law": { "type": "string" },
+          "area_of_law": { "type": "string" },
+          "who_acted": { "type": "string" },
+          "evidence": {
+            "type": "string",
+            "enum": ["CONFIRMED", "PROBABLE", "UNVERIFIED"]
+          },
+          "strength": { "type": "string" },
+          "route": { "type": "string" },
+          "last_safe_date": { "type": "string", "format": "date" }
+        },
+        "required": ["no", "date", "event", "evidence"]
+      }
+    },
+    "response_clocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dor_duty": { "type": "string" },
+          "result": {
+            "type": "string",
+            "enum": ["No response found", "No notice found", "Response found", "Notice found", "Partial"]
+          },
+          "time_allowed": { "type": "string" },
+          "what_happened": { "type": "string" },
+          "dor_can_say": { "type": "string" },
+          "next_step": { "type": "string" },
+          "rule": { "type": "string" }
+        },
+        "required": ["dor_duty", "result"]
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pattern_tested": { "type": "string" },
+          "result": { "type": "string" },
+          "count_in_file": { "type": "string" },
+          "dor_can_say": { "type": "string" },
+          "shown_beyond_case": { "type": "string" },
+          "rule": { "type": "string" },
+          "record_to_settle": { "type": "string" }
+        },
+        "required": ["pattern_tested", "result"]
+      }
+    },
+    "deadlines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "action": { "type": "string" },
+          "why": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "done", "overdue", "watching"]
+          }
+        },
+        "required": ["date", "action"]
+      }
+    },
+    "ada_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^ADA-\\d{3}$" },
+          "issue": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["open", "closed", "pending"]
+          },
+          "law": { "type": "string" },
+          "evidence": { "type": "string" }
+        },
+        "required": ["id", "issue", "status"]
+      }
+    },
+    "personnel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "entity": { "type": "string" },
+          "approval_authority": { "type": "string" },
+          "management_notice_sent": { "type": "boolean" },
+          "notes": { "type": "string" }
+        },
+        "required": ["role", "entity"]
+      }
+    },
+    "stipends": {
+      "type": "object",
+      "properties": {
+        "total_approved_usd": { "type": "number" },
+        "total_paid_usd": { "type": "number" },
+        "total_unpaid_usd": { "type": "number" },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "period": { "type": "string" },
+              "approved_usd": { "type": "number" },
+              "paid_usd": { "type": "number" },
+              "shortfall_usd": { "type": "number" },
+              "status": {
+                "type": "string",
+                "enum": ["paid", "partial", "unpaid", "disputed"]
+              }
+            },
+            "required": ["period", "approved_usd", "paid_usd", "status"]
+          }
+        }
+      }
+    },
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "entity": { "type": "string" },
+          "role": { "type": "string" },
+          "leverage": { "type": "string" },
+          "contact_method": { "type": "string" },
+          "priority": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "P3"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["not_contacted", "contacted", "responded", "escalated"]
+          }
+        },
+        "required": ["entity", "role", "priority"]
+      }
+    },
+    "social_listening": {
+      "type": "object",
+      "properties": {
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "topics": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "feeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": { "type": "string" },
+              "query": { "type": "string" },
+              "last_checked": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": ["meta", "kpis", "evidence", "violations", "deadlines"]
+}

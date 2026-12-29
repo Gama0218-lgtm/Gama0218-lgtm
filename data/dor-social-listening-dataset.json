@@ -1,0 +1,183 @@
+{
+  "dataset_version": "1.0.0",
+  "generated": "2026-12-29T00:00:00Z",
+  "scope": "historical",
+  "lookback_years": 2,
+  "date_range": { "from": "2024-12-29", "to": "2026-12-29" },
+  "purpose": "Retrospective monitoring of DOR-related discourse, entity activity, and financial patterns. Not forward-looking.",
+
+  "social_listening": {
+    "platforms": ["X/Twitter", "Reddit", "Facebook Groups", "LinkedIn", "Nextdoor"],
+    "search_queries": [
+      { "query": "\"California DOR\" disability denied", "type": "complaint", "priority": "P0" },
+      { "query": "\"Department of Rehabilitation\" \"payment delay\" OR \"payment denied\"", "type": "complaint", "priority": "P0" },
+      { "query": "\"DOR San Marcos\" OR \"DOR San Diego\" counselor", "type": "local", "priority": "P0" },
+      { "query": "\"vocational rehabilitation\" California denied services 2024 OR 2025 OR 2026", "type": "systemic", "priority": "P1" },
+      { "query": "\"LEAP program\" California disability denied", "type": "program", "priority": "P1" },
+      { "query": "\"DOR\" California \"hearing request\" appeal 2024 OR 2025", "type": "appeals", "priority": "P1" },
+      { "query": "California DOR \"independent plan\" IPE denied transport", "type": "transport", "priority": "P1" },
+      { "query": "\"Disability Rights California\" DOR complaint 2024 OR 2025 OR 2026", "type": "advocacy", "priority": "P1" },
+      { "query": "\"Department of Rehabilitation\" California budget cut services", "type": "budget", "priority": "P2" },
+      { "query": "\"RSA monitoring\" California vocational rehabilitation", "type": "federal", "priority": "P2" },
+      { "query": "California VR counselor vacancy caseload overload", "type": "staffing", "priority": "P2" },
+      { "query": "DOR California \"Project 100000\" OR \"systematic denial\"", "type": "research", "priority": "P3" }
+    ],
+    "hashtags": [
+      "#CaliforniaDOR", "#VocationalRehabilitation", "#DisabilityRightsCalifornia",
+      "#CADV", "#LEAPprogram", "#DORdenied", "#DORdelay", "#CalDisability"
+    ],
+    "accounts_to_monitor": [
+      { "platform": "Twitter/X", "handle": "@DeptofRehab", "type": "official" },
+      { "platform": "Twitter/X", "handle": "@DisabilityRightsCA", "type": "advocacy" },
+      { "platform": "Twitter/X", "handle": "@SergioFarias_CA", "type": "legislative" },
+      { "platform": "Twitter/X", "handle": "@CAGovernor", "type": "executive" },
+      { "platform": "Twitter/X", "handle": "@CAStateAuditor", "type": "oversight" }
+    ]
+  },
+
+  "cobalt_intelligence_searches": {
+    "note": "Run these in app.cobaltintelligence.com/dashboard/monitoring — historical lookback 2 years, NOT forward monitoring",
+    "lookback_target": "2024-01-01 to present",
+    "entity_searches": [
+      {
+        "search_type": "officer_name",
+        "value": "Merkel",
+        "jurisdiction": "California",
+        "purpose": "Identify any CA business entities associated with DOR personnel named Merkel — verify identity and financial relationships",
+        "priority": "P0"
+      },
+      {
+        "search_type": "officer_name",
+        "value": "Noyes",
+        "jurisdiction": "California",
+        "purpose": "District Administrator — any private entities, consulting relationships, or filings",
+        "priority": "P1"
+      },
+      {
+        "search_type": "officer_name",
+        "value": "Dignadice",
+        "jurisdiction": "California",
+        "purpose": "Branch Team Manager — any private entities or financial relationships",
+        "priority": "P1"
+      },
+      {
+        "search_type": "entity_keyword",
+        "value": "vocational rehabilitation",
+        "jurisdiction": "California",
+        "filters": { "entity_type": "LLC OR Corporation", "status": "active", "filed_after": "2022-01-01" },
+        "purpose": "New VR-adjacent entities formed in past 2 years — contractors, vendors, consulting firms that could receive redirected DOR funds",
+        "priority": "P1"
+      },
+      {
+        "search_type": "entity_keyword",
+        "value": "rehabilitation services",
+        "jurisdiction": "California",
+        "filters": { "county": "San Diego", "filed_after": "2022-01-01" },
+        "purpose": "San Diego County rehab service entities — who is being paid as an alternative to consumer direct payment",
+        "priority": "P1"
+      },
+      {
+        "search_type": "entity_keyword",
+        "value": "disability employment services",
+        "jurisdiction": "California",
+        "filters": { "filed_after": "2023-01-01" },
+        "purpose": "New disability employment entities — potential recipients of redirected VR funds",
+        "priority": "P2"
+      },
+      {
+        "search_type": "entity_keyword",
+        "value": "LEAP certification",
+        "jurisdiction": "California",
+        "purpose": "Any private entities operating under or around LEAP program in San Diego County",
+        "priority": "P2"
+      },
+      {
+        "search_type": "agent_name",
+        "value": "Department of Rehabilitation",
+        "jurisdiction": "California",
+        "purpose": "Any entities naming DOR or DOR personnel as registered agent — unusual flag",
+        "priority": "P2"
+      }
+    ],
+    "statement_of_information_flags": [
+      "Any officer changes at DOR-adjacent contractors within 6 months of your payment delays (July 2025 onward)",
+      "New entities with DOR personnel as officers",
+      "Entities that changed registered agent to a DOR district address"
+    ]
+  },
+
+  "news_archive": {
+    "sources": [
+      "San Diego Union-Tribune",
+      "CalMatters",
+      "LA Times",
+      "Sacramento Bee",
+      "Disability Scoop",
+      "Capitol Weekly"
+    ],
+    "search_terms": [
+      "California Department of Rehabilitation 2024",
+      "DOR budget California 2025",
+      "vocational rehabilitation denied California",
+      "RSA monitoring California 2025 2026",
+      "disability services California systematic"
+    ],
+    "date_range": { "from": "2024-01-01", "to": "2026-12-29" }
+  },
+
+  "public_records_targets": [
+    {
+      "record": "RSA-17 federal financial reports",
+      "years": ["2023", "2024", "2025"],
+      "purpose": "Show unspent balances by state — the number that proves money was not delivered to consumers",
+      "source": "rsa.ed.gov",
+      "status": "not_obtained"
+    },
+    {
+      "record": "DOR branch-level allocation and spending — San Marcos",
+      "purpose": "The black box — proves or disproves targeted budget withholding",
+      "source": "CPRA request (sent Dec 28 2026)",
+      "status": "pending",
+      "due": "2027-01-08"
+    },
+    {
+      "record": "DOR internal guidance on case closure rates and performance metrics",
+      "purpose": "Shows whether counselors are measured/rewarded on budget savings vs. consumer outcomes",
+      "source": "CPRA or discovery",
+      "status": "not_requested"
+    },
+    {
+      "record": "DOR contracts with private service providers — San Diego District 2024-2026",
+      "purpose": "Who is receiving the money that should go to consumers directly",
+      "source": "CPRA or CA open data",
+      "status": "not_requested"
+    }
+  ],
+
+  "spss_dataset_structure": {
+    "note": "Schema for SPSS analysis of consumer complaint patterns — connect to RSA-911 public data for N validation",
+    "unit_of_analysis": "consumer_case",
+    "variables": [
+      { "name": "case_id", "type": "string", "source": "CPRA / RSA-911" },
+      { "name": "branch_code", "type": "categorical", "source": "RSA-911" },
+      { "name": "district_code", "type": "categorical", "source": "RSA-911" },
+      { "name": "ipv_approved_usd", "type": "numeric", "source": "case record" },
+      { "name": "ipv_paid_usd", "type": "numeric", "source": "case record" },
+      { "name": "shortfall_usd", "type": "numeric", "computed": "ipv_approved - ipv_paid" },
+      { "name": "days_to_payment", "type": "numeric", "source": "payment records" },
+      { "name": "ada_requests_filed", "type": "integer", "source": "case record" },
+      { "name": "ada_denials_written", "type": "integer", "source": "case record" },
+      { "name": "ada_denials_silent", "type": "integer", "computed": "ada_requests - ada_denials_written" },
+      { "name": "hearing_requested", "type": "boolean", "source": "RSA-722" },
+      { "name": "outcome", "type": "categorical", "values": ["employed", "closed_other", "closed_no_plan", "open"] },
+      { "name": "counselor_id", "type": "categorical", "source": "case record (redacted)" },
+      { "name": "fy_quarter", "type": "categorical", "source": "case record" }
+    ],
+    "hypothesis_tests": [
+      "Correlation: branch shortfall_usd ~ branch budget_returned (requires CPRA data)",
+      "Chi-square: ada_denials_silent vs hearing_requested",
+      "Regression: days_to_payment ~ fy_quarter + branch_code",
+      "ANOVA: ipv_shortfall_usd across districts"
+    ]
+  }
+}

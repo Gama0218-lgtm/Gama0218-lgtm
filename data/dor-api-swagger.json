@@ -1,0 +1,344 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DOR Case Feed API",
+    "description": "Live feed for DOR evidence, violations, stakeholders, and analytics. Integrates with Amplitude for telemetry and social listening pipelines.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Case Owner"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4174/api",
+      "description": "Local command center"
+    }
+  ],
+  "paths": {
+    "/feed.json": {
+      "get": {
+        "summary": "Full case feed",
+        "description": "Returns the complete DOR case data model — evidence, violations, deadlines, stipends, stakeholders, and KPIs.",
+        "operationId": "getFeed",
+        "tags": ["Feed"],
+        "responses": {
+          "200": {
+            "description": "Full feed payload",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Feed" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "summary": "JSON Schema for the feed",
+        "operationId": "getSchema",
+        "tags": ["Feed"],
+        "responses": {
+          "200": {
+            "description": "JSON Schema (draft-07)",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidence": {
+      "get": {
+        "summary": "Evidence entries",
+        "operationId": "getEvidence",
+        "tags": ["Evidence"],
+        "parameters": [
+          {
+            "name": "strength",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["CONFIRMED", "PROBABLE", "UNVERIFIED", "DO NOT USE"]
+            }
+          },
+          {
+            "name": "side",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["Helps you", "Helps DOR"]
+            }
+          },
+          {
+            "name": "issue",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered evidence list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/EvidenceEntry" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/violations": {
+      "get": {
+        "summary": "Documented violations",
+        "operationId": "getViolations",
+        "tags": ["Violations"],
+        "responses": {
+          "200": {
+            "description": "All 28 documented violations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Violation" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deadlines": {
+      "get": {
+        "summary": "Upcoming and past deadlines",
+        "operationId": "getDeadlines",
+        "tags": ["Deadlines"],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["pending", "done", "overdue", "watching"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deadline list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Deadline" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/kpis": {
+      "get": {
+        "summary": "Case KPI snapshot",
+        "description": "Returns aggregate counts for Amplitude telemetry: total evidence, violation count, ADA open issues, unpaid stipend total.",
+        "operationId": "getKPIs",
+        "tags": ["Analytics"],
+        "responses": {
+          "200": {
+            "description": "KPI object",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/KPIs" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stakeholders": {
+      "get": {
+        "summary": "Stakeholder map",
+        "operationId": "getStakeholders",
+        "tags": ["Stakeholders"],
+        "parameters": [
+          {
+            "name": "priority",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["P0", "P1", "P2", "P3"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stakeholder list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Stakeholder" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/social-listening": {
+      "get": {
+        "summary": "Social listening config",
+        "description": "Returns keywords, topics, and feed sources for social media monitoring of DOR-related discourse.",
+        "operationId": "getSocialListening",
+        "tags": ["Analytics"],
+        "responses": {
+          "200": {
+            "description": "Social listening config",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SocialListening" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Feed": {
+        "type": "object",
+        "properties": {
+          "feed_version": { "type": "string", "example": "1.0.0" },
+          "generated": { "type": "string", "format": "date-time" },
+          "sources": { "type": "array", "items": { "type": "object" } },
+          "metrics": { "type": "object" },
+          "case_kpis": { "$ref": "#/components/schemas/KPIs" },
+          "stakeholders": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Stakeholder" }
+          },
+          "deadlines": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Deadline" }
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "social_listening": { "$ref": "#/components/schemas/SocialListening" },
+          "api_spec": { "type": "string" },
+          "schema": { "type": "string" }
+        }
+      },
+      "KPIs": {
+        "type": "object",
+        "properties": {
+          "total_evidence": { "type": "integer", "example": 89 },
+          "confirmed": { "type": "integer", "example": 62 },
+          "probable": { "type": "integer", "example": 12 },
+          "unverified": { "type": "integer", "example": 10 },
+          "do_not_use": { "type": "integer", "example": 3 },
+          "total_violations": { "type": "integer", "example": 28 },
+          "open_ada_issues": { "type": "integer", "example": 6 },
+          "total_ada_issues": { "type": "integer", "example": 10 },
+          "unpaid_stipends_usd": { "type": "number", "example": 2185.50 },
+          "total_stipends_usd": { "type": "number", "example": 2893.80 },
+          "response_clocks_no_response": { "type": "integer", "example": 5 },
+          "staff_tracked": { "type": "integer", "example": 9 },
+          "management_notices": { "type": "integer", "example": 8 }
+        }
+      },
+      "EvidenceEntry": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "format": "date", "example": "2023-12-15" },
+          "what_happened": { "type": "string" },
+          "side": { "type": "string", "enum": ["Helps you", "Helps DOR", "Neutral"] },
+          "issue": { "type": "string", "example": "ADA and accommodation" },
+          "evidence_strength": { "type": "string", "enum": ["CONFIRMED", "PROBABLE", "UNVERIFIED", "DO NOT USE"] },
+          "source": { "type": "string", "example": "Gmail" },
+          "who": { "type": "string", "example": "You and DOR staff" }
+        }
+      },
+      "Violation": {
+        "type": "object",
+        "properties": {
+          "no": { "type": "integer" },
+          "date": { "type": "string", "format": "date" },
+          "event": { "type": "string" },
+          "type_of_conduct": { "type": "string" },
+          "law": { "type": "string" },
+          "area_of_law": { "type": "string" },
+          "who_acted": { "type": "string" },
+          "evidence": { "type": "string", "enum": ["CONFIRMED", "PROBABLE", "UNVERIFIED"] },
+          "strength": { "type": "string" },
+          "route": { "type": "string" },
+          "last_safe_date": { "type": "string", "format": "date" }
+        }
+      },
+      "Deadline": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "action": { "type": "string" },
+          "why": { "type": "string" },
+          "status": { "type": "string", "enum": ["pending", "done", "overdue", "watching"] }
+        }
+      },
+      "Stakeholder": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "entity": { "type": "string", "example": "Assemblymember Farias" },
+          "role": { "type": "string", "example": "Legislative pressure" },
+          "lever": { "type": "string" },
+          "leverage": { "type": "string" },
+          "contact_method": { "type": "string" },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+          "status": { "type": "string", "enum": ["not_contacted", "contacted", "responded", "escalated"] }
+        }
+      },
+      "SocialListening": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["California DOR", "Department of Rehabilitation", "vocational rehabilitation delays", "DOR San Marcos", "LEAP program", "disability rights California"]
+          },
+          "topics": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["DOR payment delays", "VR counselor vacancies", "ADA violations DOR", "Project 100000 disability", "RSA monitoring California"]
+          },
+          "feeds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": { "type": "string" },
+                "query": { "type": "string" },
+                "last_checked": { "type": "string", "format": "date-time" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    { "name": "Feed", "description": "Full feed and schema" },
+    { "name": "Evidence", "description": "Evidence index operations" },
+    { "name": "Violations", "description": "Documented violations" },
+    { "name": "Deadlines", "description": "Case deadlines" },
+    { "name": "Stakeholders", "description": "Stakeholder map" },
+    { "name": "Analytics", "description": "KPIs and social listening for Amplitude" }
+  ]
+}

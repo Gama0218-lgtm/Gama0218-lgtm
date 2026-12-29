@@ -1,0 +1,158 @@
+{
+  "feed_version": "1.0.0",
+  "generated": "2026-12-29T00:00:00Z",
+  "sources": [
+    {
+      "name": "DOR evidence Google Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1PTFILJt9qen87NaHXj0DbDajMS2ioX0Ir2g9f3btvAY/edit",
+      "status": "downloaded"
+    },
+    {
+      "name": "DOR money and decision map",
+      "url": "https://claude.ai/artifact/6Hn2hUTmUquQLqQqwPgSkH",
+      "status": "downloaded"
+    },
+    {
+      "name": "NotebookLM DOR notebook",
+      "url": "https://notebook.google.com/notebook/1854f55a-bc7d-4de9-915e-b607b02355b2",
+      "status": "auth_required"
+    }
+  ],
+  "metrics": {
+    "fy2026_27_total_expenditure_usd": 580935000,
+    "fy2026_27_vr_usd": 553109000,
+    "fy2026_27_independent_living_usd": 27826000,
+    "fy2026_27_federal_usd": 477836000,
+    "fy2026_27_general_fund_usd": 84691000,
+    "new_plans_2026_27": 30901,
+    "late_or_unpaid_payments_2025": "16 of 22",
+    "late_or_unpaid_payments_2026": "4 of 16",
+    "stipend_unresolved_usd": { "value": 2185.50, "status": "unverified" },
+    "stipend_paid_usd": { "value": 708.30, "status": "probable" },
+    "san_marcos_branch_allocation_usd": null,
+    "returned_funds_usd": null,
+    "mark_merkel_sanctions": null
+  },
+  "case_kpis": {
+    "total_evidence": 89,
+    "confirmed": 62,
+    "probable": 12,
+    "unverified": 10,
+    "do_not_use": 3,
+    "total_violations": 28,
+    "open_ada_issues": 6,
+    "total_ada_issues": 10,
+    "response_clocks_no_response": 5,
+    "staff_tracked": 9,
+    "management_notices": 8
+  },
+  "stakeholders": [
+    {
+      "entity": "California Legislature",
+      "role": "Oversight and budget authority",
+      "priority": "P1",
+      "lever": "Assembly Budget Subcommittee 2 — Human Services reviews DOR budget",
+      "status": "not_contacted"
+    },
+    {
+      "entity": "U.S. Department of Education RSA",
+      "role": "Federal grant authority and monitor",
+      "priority": "P1",
+      "lever": "RSA named California for 2026 monitoring review — no published report yet",
+      "status": "not_contacted"
+    },
+    {
+      "entity": "DOR Headquarters",
+      "role": "Statewide policy and records",
+      "priority": "P0",
+      "lever": "Oct 12 records request overdue — new CPRA request sent Dec 28",
+      "status": "contacted"
+    },
+    {
+      "entity": "San Diego District",
+      "role": "District Administrator — Mr. Noyes",
+      "priority": "P0",
+      "lever": "No public branch allocation figure — records request pending",
+      "status": "not_contacted"
+    },
+    {
+      "entity": "San Marcos Branch",
+      "role": "Counselor — Ms. Soto / Manager — Ms. Dignadice",
+      "priority": "P0",
+      "lever": "Primary case contact — payment delays, ADA denials, written notice failures",
+      "status": "contacted"
+    },
+    {
+      "entity": "Disability Rights California",
+      "role": "Free consumer advocate",
+      "priority": "P1",
+      "lever": "Can advise on injunction and hearing strategy — 800-776-5746",
+      "status": "not_contacted"
+    },
+    {
+      "entity": "Assemblymember Sergio Farias",
+      "role": "Legislative pressure on DOR",
+      "priority": "P1",
+      "lever": "Can formally inquire about case — 2420 Vista Way Suite 112, Oceanside",
+      "status": "not_contacted"
+    },
+    {
+      "entity": "State Rehabilitation Council",
+      "role": "Public advisory body — four meetings/year",
+      "priority": "P2",
+      "lever": "SRC@dor.ca.gov — public comment opportunity",
+      "status": "not_contacted"
+    },
+    {
+      "entity": "State Auditor",
+      "role": "Independent financial investigation",
+      "priority": "P2",
+      "lever": "Can investigate payment delays once branch records arrive",
+      "status": "not_contacted"
+    },
+    {
+      "entity": "Governor's Office",
+      "role": "New governor Jan 4 — budget due Jan 10",
+      "priority": "P3",
+      "lever": "New DOR budget request is an opening to surface dispute patterns",
+      "status": "not_contacted"
+    }
+  ],
+  "deadlines": [
+    { "date": "2026-12-28", "action": "Send Letter 1 — CPRA to DOR headquarters", "why": "Preserves October 12 overdue request", "status": "done" },
+    { "date": "2026-12-29", "action": "Call Assemblymember Farias and Disability Rights California", "status": "pending" },
+    { "date": "2026-12-31", "action": "State claim for personal losses from late payments", "why": "Needs shutoff notices and fees", "status": "pending" },
+    { "date": "2026-12-31", "action": "Letter 2 — own case file to district and San Marcos", "status": "pending" },
+    { "date": "2027-01-08", "action": "HQ answer due on CPRA (10 days from receipt)", "status": "watching" },
+    { "date": "2027-01-10", "action": "New governor budget due — compare DOR request with these figures", "status": "watching" },
+    { "date": "2027-01-12", "action": "Meeting with Ms. Soto 11am — Letter 3 sets agenda", "status": "pending" },
+    { "date": "2027-01-14", "action": "Possible one-year limit on therapy denial (Jan 15 2026 date)", "why": "Decide with advocate", "status": "pending" }
+  ],
+  "uncertainties": [
+    "Branch-level allocation and returned-funds totals were not found in supplied sources.",
+    "No verified record establishes Mark/Merkel's DOR identity or San Marcos role.",
+    "No matching disciplinary or sanction record has been verified."
+  ],
+  "social_listening": {
+    "keywords": [
+      "California DOR",
+      "Department of Rehabilitation",
+      "vocational rehabilitation delays",
+      "DOR San Marcos",
+      "LEAP program disability",
+      "disability rights California DOR",
+      "DOR payment delays",
+      "RSA monitoring California"
+    ],
+    "topics": [
+      "DOR VR counselor vacancies",
+      "ADA violations vocational rehabilitation",
+      "California DOR budget cuts",
+      "DOR consumer hearing requests rising",
+      "Project 100000 disability veterans"
+    ],
+    "feeds": []
+  },
+  "api_spec": "data/dor-api-swagger.json",
+  "schema": "data/dor-model-feed.schema.json"
+}

@@ -1,0 +1,1030 @@
+{
+ "graph_version": "1.1.0",
+ "generated": "2026-12-29T13:50:00Z",
+ "description": "Union of data/dor-relational-graph.json (feed, 28 nodes, 19 edges) and Claude's money/authority/pressure graph. Node ids keep the feed's ids where the two overlap; Claude-only nodes are prefixed C_. Each edge carries origin, kind and status.",
+ "id_map": {
+  "ed": "RSA",
+  "doj": "DOJ_CRT",
+  "gov": "GOV_OFFICE",
+  "chhs": "CALHHS",
+  "director": "DOR_HQ",
+  "counsel": "EXEC_HUGHES",
+  "legcom": "EXEC_BUTLER",
+  "vred": "EXEC_ALLEN",
+  "policy": "EXEC_GROVE",
+  "admin": "EXEC_FREITAS",
+  "district": "SD_DISTRICT",
+  "branch": "SM_BRANCH",
+  "you": "CONSUMER_CASE",
+  "policycom": "SEN_HUM_SVC",
+  "reps": "ASM_FARIAS",
+  "src": "SRC",
+  "cap": "DRC_CAP",
+  "auditor": "STATE_AUDITOR",
+  "leg": [
+   "ASM_SUB2",
+   "SEN_SUB3"
+  ],
+  "congress": "C_CONGRESS",
+  "hhs": "C_HHS",
+  "oig": "C_OIG",
+  "dof": "C_DOF",
+  "courts": "C_COURTS",
+  "union": "C_UNION",
+  "vendors": "C_VENDORS",
+  "chhsdep": "C_CHHSDEP",
+  "coalition": "C_COALITION",
+  "dds": "C_DDS",
+  "social": "C_SOCIAL"
+ },
+ "nodes": [
+  {
+   "id": "RSA",
+   "label": "U.S. Dept. of Education — RSA",
+   "layer": "Federal",
+   "type": "Agency",
+   "status": "confirmed"
+  },
+  {
+   "id": "DOJ_CRT",
+   "label": "U.S. DOJ Civil Rights Division (ADA Title II)",
+   "layer": "Federal",
+   "type": "Oversight",
+   "status": "confirmed"
+  },
+  {
+   "id": "GOV_OFFICE",
+   "label": "California Governor's Office (Newsom -> Becerra Jan 2027)",
+   "layer": "State_Executive",
+   "type": "Executive",
+   "status": "confirmed"
+  },
+  {
+   "id": "CALHHS",
+   "label": "CalHHS Agency (0530) — Sec. Kim Johnson / Undersec. Corrin Buchanan",
+   "layer": "State_Executive",
+   "type": "Agency",
+   "status": "confirmed"
+  },
+  {
+   "id": "DOR_HQ",
+   "label": "California Dept. of Rehabilitation (5160)",
+   "layer": "DOR_Headquarters",
+   "type": "Agency",
+   "budget_2026_27_usd": 580935000,
+   "budget_2025_26_enacted_usd": 825593000,
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_RUTLEDGE",
+   "label": "Kim Rutledge — DOR Director",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "prior_affiliations": [
+    "DOR Leg & Comms (2022-25)",
+    "CDSS (2016-22)",
+    "UDW AFSCME Local 3930 (2012-16)"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_PELBATH",
+   "label": "Sue Pelbath — Chief Programs Officer",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_DURON",
+   "label": "Victor Duron — Chief Operations Officer",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_ALLEN",
+   "label": "Danté Q. Allen — Acting Deputy Director, VR Employment Division",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "notes": "Former Federal RSA Commissioner; oversees VR District Administrators",
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_GROVE",
+   "label": "Jessica Grove — Deputy Director, VR Policy & Resources Division",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "notes": "Oversees Order of Selection & VR resource policy",
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_FREITAS",
+   "label": "Justin Freitas — Deputy Director, Administrative Services Division",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "notes": "Oversees accounting, budget, and payment disbursements",
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_HUGHES",
+   "label": "Daisy Hughes — Chief Counsel, Legal Affairs & Regulations",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "notes": "Oversees CPRA requests and administrative hearing legal unit",
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_OCHOA",
+   "label": "LaCandice Ochoa — Deputy Director, Independent Living & Community Access",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_BUTLER",
+   "label": "Cynthia Butler — Acting Deputy Director, Legislation & Communications",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "status": "confirmed"
+  },
+  {
+   "id": "EXEC_JOHNSON",
+   "label": "Jake (Jacob) Johnson — Deputy Director & CIO, IT Services Division",
+   "layer": "DOR_Headquarters",
+   "type": "Executive",
+   "status": "confirmed"
+  },
+  {
+   "id": "SD_DISTRICT",
+   "label": "San Diego District Office (7575 Metropolitan Dr, Ste 107, San Diego 92108)",
+   "layer": "District",
+   "type": "Office",
+   "phone": "(619) 767-2100",
+   "status": "confirmed"
+  },
+  {
+   "id": "DIST_NOYES",
+   "label": "Mr. Noyes — San Diego District Administrator",
+   "layer": "District",
+   "type": "Official",
+   "status": "confirmed"
+  },
+  {
+   "id": "SM_BRANCH",
+   "label": "San Marcos Branch — North County Inland (Unit 1) & Coastal (Unit 6) (570 Rancheros Dr, Ste 170, San Marcos 92069)",
+   "layer": "Branch",
+   "type": "Office",
+   "phone": "(760) 510-4705",
+   "status": "confirmed"
+  },
+  {
+   "id": "BRANCH_DIGNADICE",
+   "label": "Ms. Dignadice — San Marcos Branch Team Manager",
+   "layer": "Branch",
+   "type": "Official",
+   "status": "confirmed"
+  },
+  {
+   "id": "BRANCH_SOTO",
+   "label": "Ms. Soto — San Marcos VR Counselor",
+   "layer": "Branch",
+   "type": "Official",
+   "status": "confirmed"
+  },
+  {
+   "id": "CONSUMER_CASE",
+   "label": "Consumer Case (DOR-SANMARCOS-2023)",
+   "layer": "Consumer",
+   "type": "Case",
+   "approved_stipends_usd": 2893.8,
+   "paid_stipends_usd": 708.3,
+   "unresolved_stipends_usd": 2185.5,
+   "late_payments_2025": "16 of 22",
+   "late_payments_2026": "4 of 16",
+   "status": "confirmed"
+  },
+  {
+   "id": "ASM_SUB2",
+   "label": "Assembly Budget Subcommittee No. 2 (Chair: Dr. Corey Jackson)",
+   "layer": "Legislature",
+   "type": "Committee",
+   "status": "confirmed"
+  },
+  {
+   "id": "SEN_SUB3",
+   "label": "Senate Budget Subcommittee No. 3 (2026 Chair: Sen. Caroline Menjivar)",
+   "layer": "Legislature",
+   "type": "Committee",
+   "status": "confirmed"
+  },
+  {
+   "id": "SEN_HUM_SVC",
+   "label": "Senate Human Services Committee (Chair: Sen. Sara Hernandez / Vice Chair: Sen. Steven Choi)",
+   "layer": "Legislature",
+   "type": "Committee",
+   "status": "confirmed"
+  },
+  {
+   "id": "ASM_FARIAS",
+   "label": "Assemblymember Sergio Farias (Oceanside District Office)",
+   "layer": "Legislature",
+   "type": "Legislator",
+   "status": "confirmed"
+  },
+  {
+   "id": "SRC",
+   "label": "State Rehabilitation Council (Chair: Shannon Coe / Vice-Chair: Yuki Nagasawa)",
+   "layer": "Advisory",
+   "type": "Council",
+   "status": "confirmed"
+  },
+  {
+   "id": "DRC_CAP",
+   "label": "Disability Rights California — Client Assistance Program (CEO: Andy Imparato / San Diego CAP & SRC: Ivan Guillen)",
+   "layer": "Advocacy",
+   "type": "Advocate",
+   "phone": "800-776-5746",
+   "status": "confirmed"
+  },
+  {
+   "id": "STATE_AUDITOR",
+   "label": "California State Auditor",
+   "layer": "Oversight",
+   "type": "Auditor",
+   "status": "confirmed"
+  },
+  {
+   "id": "C_CONGRESS",
+   "label": "Congress",
+   "layer": "Federal",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "Appropriates VR grants",
+   "facts": [
+    "About $3.5 billion a year in VR state grants, FFY 2021 to 2023 (OIG report)."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_HHS",
+   "label": "U.S. HHS",
+   "layer": "Federal",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "Performs services for OSERS since June 15, 2026",
+   "facts": [
+    "Interagency agreement effective June 15, 2026. Education keeps statutory responsibility; OSERS leads; HHS works at its direction (GAO B-338536)."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_OIG",
+   "label": "Education Inspector General",
+   "layer": "Oversight",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "Audits RSA",
+   "facts": [
+    "Report ED-OIG/A23CA0140, September 5, 2024: RSA generally had sufficient processes but its state teams lost about 20% of staff since 2016; 25 staff for 78 agencies as of May 2024.",
+    "FY 2021: 22 agencies gave back $299M; $121.4M reallotted to 21."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_DOF",
+   "label": "Department of Finance",
+   "layer": "State_Executive",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "Controls budget authority",
+   "facts": [
+    "Section 28.00: +$250M federal authority for 2025-26.",
+    "2026-27: $60M ongoing federal authority, 54 positions, $66M one-time General Fund.",
+    "Schedule 9 at the 2026 Budget Act (item 5160): federal funds $465.8M actual 2024-25, $725.6M estimated 2025-26, $477.8M estimated 2026-27; General Fund $87.3M, $84.6M, $84.7M.",
+    "The 2025-26 jump of about $250M matches the Section 28.00 authority, not money RSA actually sent (reallotment received for FFY 2025: $64.0M). Actual 2025-26 spending arrives with the January 10, 2027 budget (PROBABLE).",
+    "Schedule 9 shows no $66M in the 2026-27 General Fund line. The second package says the $66M came in August 2026, after the June Budget Act. Lead: check the November 2026 floor report (PROBABLE)."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_COURTS",
+   "label": "Courts",
+   "layer": "Oversight",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "Writ, records petition, injunction",
+   "facts": [
+    "Doe v. DOR (2024): blanket limits on maintenance unlawful. DOR is rewriting the rule.",
+    "City of Gilroy (Jan 15, 2026): records-act declaratory relief available for a repeating practice; fees mandatory if you win.",
+    "Medina (2025) makes federal §1983 suits on Title I hard. Federal injunction weak without a completed hearing."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_UNION",
+   "label": "AFSCME Unit 19",
+   "layer": "Advocacy",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "Counselors’ union",
+   "facts": [
+    "MOU §17.1: DOR must notify the union before setting or changing statewide counselor production goals (CalHR MOU text).",
+    "Side Letter 6: extra labor-management meetings on recruitment and retention."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_VENDORS",
+   "label": "Vendors and providers",
+   "layer": "Unknown",
+   "type": "Entity",
+   "status": "unverified",
+   "sublabel": "Paid through Administrative Services",
+   "facts": [
+    "Open FI$Cal shows DOR vendor payments only from SFY 2024-25. Top-25 list not yet pulled.",
+    "Campaign and lobbying records: not yet pulled (CAL-ACCESS)."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_CHHSDEP",
+   "label": "CalHHS deputies",
+   "layer": "State_Executive",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "Buchanan, Hemann, Houser",
+   "facts": [
+    "Agency org chart updated October 1, 2026: Undersecretary Corrin Buchanan; Deputy Secretary, Legislative Affairs Christin Hemann; Deputy Secretary, Program and Fiscal Affairs Brent Houser; Deputy Secretary, External Affairs Sami Gallegos; General Counsel Kristin García.",
+    "The chart shows no assistant secretaries and does not say which deputy DOR reports through. A name the second package offered for that role is not on the chart: DO NOT USE."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_COALITION",
+   "label": "Advocacy coalition",
+   "layer": "Advocacy",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "DRC, CFILC, Disability Alliance",
+   "facts": [
+    "Disability Rights California: CEO Andy Imparato (executive director since February 2020; title changed to CEO in 2025).",
+    "California Foundation for Independent Living Centers: Executive Director Lisa Hayes; interim deputy Russell Rawlings.",
+    "California Disability Leadership Alliance, 2026 State of the State: order of selection since August 31, 2026; recommends streamlining procurement and delivery for people who already have plans, and quotas for people with disabilities in the management of state-funded community partners. Members include DRC, DREDF and NFB of California (PROBABLE).",
+    "Change.org petition by a parent asks the Governor to fund DOR in the January 10, 2027 budget (second package, PROBABLE; page not opened).",
+    "Second package found no coalition letters, union or provider positions, or named legislator for or against DOR funding: absence of search results, not proof."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_DDS",
+   "label": "Developmental Services (DDS)",
+   "layer": "State_Executive",
+   "type": "Entity",
+   "status": "confirmed",
+   "sublabel": "Funds job services during the wait",
+   "facts": [
+    "Directive D-2026-Employment-003, September 21, 2026, signed by Sonya Fox, Branch Chief, Employment Services.",
+    "Regional centers must authorize supported employment (job development, job coaching) on a DOR referral for anyone waitlisted under order of selection, until the list is lifted or an IPE is signed.",
+    "Provider fees: intake $360, placement $720, 90-day retention $720.",
+    "Not covered: people with a signed DOR plan, student services. Regional center clients only."
+   ],
+   "origin": "claude"
+  },
+  {
+   "id": "C_SOCIAL",
+   "label": "DOR public accounts",
+   "layer": "DOR_Headquarters",
+   "type": "Entity",
+   "status": "probable",
+   "sublabel": "Look-back hotspots, not yet run",
+   "facts": [
+    "X and Threads @CaliforniaDOR; Facebook facebook.com/CaliforniaDOR, about 12,800 followers; Instagram @dorcalifornia; YouTube @departmentofrehabilitation6878; LinkedIn address unconfirmed (second package, PROBABLE).",
+    "Posts and public replies 2022 to 2026 are the look-back material. Nothing pulled yet."
+   ],
+   "origin": "claude"
+  }
+ ],
+ "edges": [
+  {
+   "source": "RSA",
+   "target": "DOR_HQ",
+   "relation": "FUNDS_AND_MONITORS",
+   "details": "Fund 0890: $465.8M (FY24-25), $725.6M enacted revised (FY25-26), $477.8M (FY26-27); 2026 RSA monitoring review",
+   "kind": "money",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "GOV_OFFICE",
+   "target": "CALHHS",
+   "relation": "APPOINTS_AND_DIRECTS",
+   "details": "Proposes Item 5160 budget",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "CALHHS",
+   "target": "DOR_HQ",
+   "relation": "OVERSEES_DEPARTMENT",
+   "details": "Agency 4000 -> Department 5160",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "ASM_SUB2",
+   "target": "DOR_HQ",
+   "relation": "APPROPRIATES_AND_REVIEWS",
+   "details": "Reviewed DOR waitlist and +$60M federal authority / +54 positions (Apr-May 2026)",
+   "kind": "money",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "SEN_SUB3",
+   "target": "DOR_HQ",
+   "relation": "APPROPRIATES_AND_REVIEWS",
+   "details": "Feb 26, 2026 CalHHS/DOR budget hearing",
+   "kind": "money",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "DOR_HQ",
+   "target": "EXEC_RUTLEDGE",
+   "relation": "LED_BY",
+   "details": "Director",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "EXEC_RUTLEDGE",
+   "target": "EXEC_ALLEN",
+   "relation": "SUPERVISES",
+   "details": "Acting Deputy Director, VR Employment Division",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "EXEC_RUTLEDGE",
+   "target": "EXEC_GROVE",
+   "relation": "SUPERVISES",
+   "details": "Deputy Director, VR Policy & Resources (Order of Selection)",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "EXEC_RUTLEDGE",
+   "target": "EXEC_FREITAS",
+   "relation": "SUPERVISES",
+   "details": "Deputy Director, Administrative Services (Payments & Budget)",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "EXEC_RUTLEDGE",
+   "target": "EXEC_HUGHES",
+   "relation": "SUPERVISES",
+   "details": "Chief Counsel (CPRA & Hearings)",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "EXEC_ALLEN",
+   "target": "SD_DISTRICT",
+   "relation": "OVERSEES_VR_OPERATIONS",
+   "details": "VR Employment Division -> San Diego District",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "SD_DISTRICT",
+   "target": "DIST_NOYES",
+   "relation": "ADMINISTERED_BY",
+   "details": "District Administrator",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "DIST_NOYES",
+   "target": "SM_BRANCH",
+   "relation": "ALLOCATES_AND_SUPERVISES",
+   "details": "Branch budget allocation black box (CPRA pending)",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "SM_BRANCH",
+   "target": "BRANCH_DIGNADICE",
+   "relation": "MANAGED_BY",
+   "details": "Branch Team Manager",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "BRANCH_DIGNADICE",
+   "target": "BRANCH_SOTO",
+   "relation": "SUPERVISES",
+   "details": "VR Counselor",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "BRANCH_SOTO",
+   "target": "CONSUMER_CASE",
+   "relation": "HANDLES_CASE",
+   "details": "16/22 late payments (2025), 4/16 (2026), $2,185.50 unresolved stipends, 6 open ADA issues",
+   "kind": "authority",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "SRC",
+   "target": "DOR_HQ",
+   "relation": "ADVISES_AND_REVIEWS",
+   "details": "Reviewed Order of Selection effective Aug 31, 2026",
+   "kind": "pressure",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "DRC_CAP",
+   "target": "CONSUMER_CASE",
+   "relation": "ADVOCATES_FOR",
+   "details": "Ivan Guillen (San Diego CAP Advocate & SRC Immediate Past Chair)",
+   "kind": "pressure",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "ASM_FARIAS",
+   "target": "SM_BRANCH",
+   "relation": "CONSTITUENT_OVERSIGHT",
+   "details": "Oceanside/North County legislative inquiry",
+   "kind": "pressure",
+   "origin": "feed",
+   "status": "confirmed"
+  },
+  {
+   "source": "C_CONGRESS",
+   "target": "RSA",
+   "relation": "MONEY",
+   "details": "Appropriation, about $3.5B a year nationally",
+   "kind": "money",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "RSA",
+   "target": "DOR_HQ",
+   "relation": "MONEY",
+   "details": "$386.9M FFY 2026 grant. Asked $100M more in reallotment, got $40.3M (PROBABLE)",
+   "kind": "money",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "ASM_SUB2",
+   "target": "DOR_HQ",
+   "relation": "MONEY",
+   "details": "General Fund $87.3M (2024-25); +$66M one-time in 2026-27",
+   "kind": "money",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "SEN_SUB3",
+   "target": "DOR_HQ",
+   "relation": "MONEY",
+   "details": "General Fund $87.3M (2024-25); +$66M one-time in 2026-27",
+   "kind": "money",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "C_DOF",
+   "target": "DOR_HQ",
+   "relation": "MONEY",
+   "details": "+$250M federal spending authority in 2025-26 (Section 28.00)",
+   "kind": "money",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "DOR_HQ",
+   "target": "EXEC_FREITAS",
+   "relation": "MONEY",
+   "details": "$250.4M case services budget, 2025-26",
+   "kind": "money",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "EXEC_FREITAS",
+   "target": "SD_DISTRICT",
+   "relation": "UNKNOWN",
+   "details": "District allotment: no public figure",
+   "kind": "unknown",
+   "status": "unverified",
+   "origin": "claude"
+  },
+  {
+   "source": "SD_DISTRICT",
+   "target": "SM_BRANCH",
+   "relation": "UNKNOWN",
+   "details": "Branch share: no public figure",
+   "kind": "unknown",
+   "status": "unverified",
+   "origin": "claude"
+  },
+  {
+   "source": "SM_BRANCH",
+   "target": "CONSUMER_CASE",
+   "relation": "UNKNOWN",
+   "details": "Rides, phone, internet: late and disputed payments",
+   "kind": "unknown",
+   "status": "unverified",
+   "origin": "claude"
+  },
+  {
+   "source": "EXEC_FREITAS",
+   "target": "C_VENDORS",
+   "relation": "UNKNOWN",
+   "details": "Vendor payments: Open FI$Cal from 2024-25, not yet pulled",
+   "kind": "unknown",
+   "status": "unverified",
+   "origin": "claude"
+  },
+  {
+   "source": "GOV_OFFICE",
+   "target": "DOR_HQ",
+   "relation": "AUTHORITY",
+   "details": "Appoints the Director",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "GOV_OFFICE",
+   "target": "CALHHS",
+   "relation": "AUTHORITY",
+   "details": "Appoints the Secretary",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CALHHS",
+   "target": "DOR_HQ",
+   "relation": "AUTHORITY",
+   "details": "Agency oversight",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "RSA",
+   "target": "DOR_HQ",
+   "relation": "AUTHORITY",
+   "details": "Approves the State Plan; recovered $2.9M for a misreported match",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "C_HHS",
+   "target": "RSA",
+   "relation": "AUTHORITY",
+   "details": "Performs services at OSERS’ direction since June 15, 2026",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "C_OIG",
+   "target": "RSA",
+   "relation": "AUTHORITY",
+   "details": "Audit A23CA0140 (Sept 2024): RSA state teams down 20%",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "ASM_SUB2",
+   "target": "C_DOF",
+   "relation": "AUTHORITY",
+   "details": "Budget Act",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "SEN_SUB3",
+   "target": "C_DOF",
+   "relation": "AUTHORITY",
+   "details": "Budget Act",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "DOR_HQ",
+   "target": "EXEC_ALLEN",
+   "relation": "AUTHORITY",
+   "details": "",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "DOR_HQ",
+   "target": "EXEC_GROVE",
+   "relation": "AUTHORITY",
+   "details": "",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "DOR_HQ",
+   "target": "EXEC_HUGHES",
+   "relation": "AUTHORITY",
+   "details": "",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "DOR_HQ",
+   "target": "EXEC_BUTLER",
+   "relation": "AUTHORITY",
+   "details": "",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "EXEC_ALLEN",
+   "target": "SD_DISTRICT",
+   "relation": "AUTHORITY",
+   "details": "Allotments and direction",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "SD_DISTRICT",
+   "target": "SM_BRANCH",
+   "relation": "AUTHORITY",
+   "details": "Team manager approvals",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "SM_BRANCH",
+   "target": "CONSUMER_CASE",
+   "relation": "AUTHORITY",
+   "details": "Counselor decisions on the IPE",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "STATE_AUDITOR",
+   "target": "DOR_HQ",
+   "relation": "AUTHORITY",
+   "details": "Audit, on JLAC approval",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "C_COURTS",
+   "target": "EXEC_HUGHES",
+   "relation": "AUTHORITY",
+   "details": "Doe (2024) forced the maintenance rule rewrite",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "DRC_CAP",
+   "relation": "PRESSURE",
+   "details": "Free advocacy; 83% of closed cases resolved for consumers",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "DRC_CAP",
+   "target": "DOR_HQ",
+   "relation": "PRESSURE",
+   "details": "Systemic findings: delays, unreachable staff",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "ASM_FARIAS",
+   "relation": "PRESSURE",
+   "details": "Constituent casework",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "ASM_FARIAS",
+   "target": "STATE_AUDITOR",
+   "relation": "PRESSURE",
+   "details": "Audit request through JLAC",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "ASM_FARIAS",
+   "target": "ASM_SUB2",
+   "relation": "PRESSURE",
+   "details": "Budget hearing questions",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "ASM_FARIAS",
+   "target": "SEN_SUB3",
+   "relation": "PRESSURE",
+   "details": "Budget hearing questions",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "C_UNION",
+   "target": "DOR_HQ",
+   "relation": "PRESSURE",
+   "details": "Must be told before counselor production goals change (MOU §17.1)",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "SRC",
+   "target": "DOR_HQ",
+   "relation": "PRESSURE",
+   "details": "Advice; consumer satisfaction survey",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "EXEC_BUTLER",
+   "relation": "PRESSURE",
+   "details": "Records requests of October 12 and December 28",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "DOJ_CRT",
+   "relation": "PRESSURE",
+   "details": "ADA Title II / 504 complaint, 180 days",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "C_COURTS",
+   "relation": "PRESSURE",
+   "details": "Records petition (Gilroy); writ; injunction only after a hearing",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "RSA",
+   "relation": "PRESSURE",
+   "details": "Complaint to RSA’s California liaison",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "SM_BRANCH",
+   "relation": "PRESSURE",
+   "details": "Fair hearing request keeps services running (722(c)(7))",
+   "kind": "pressure",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CALHHS",
+   "target": "C_CHHSDEP",
+   "relation": "AUTHORITY",
+   "details": "Undersecretary and deputy secretaries",
+   "kind": "authority",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "C_CHHSDEP",
+   "target": "DOR_HQ",
+   "relation": "AUTHORITY",
+   "details": "Legislative and fiscal deputies carry DOR’s budget and bill positions",
+   "kind": "authority",
+   "status": "probable",
+   "origin": "claude"
+  },
+  {
+   "source": "SEN_HUM_SVC",
+   "target": "DOR_HQ",
+   "relation": "AUTHORITY",
+   "details": "Bills and oversight hearings, not the budget",
+   "kind": "authority",
+   "status": "probable",
+   "origin": "claude"
+  },
+  {
+   "source": "ASM_FARIAS",
+   "target": "SEN_HUM_SVC",
+   "relation": "PRESSURE",
+   "details": "Oversight hearing or bill request",
+   "kind": "pressure",
+   "status": "probable",
+   "origin": "claude"
+  },
+  {
+   "source": "C_COALITION",
+   "target": "ASM_SUB2",
+   "relation": "PRESSURE",
+   "details": "Budget asks; 2026 State of the State report",
+   "kind": "pressure",
+   "status": "probable",
+   "origin": "claude"
+  },
+  {
+   "source": "C_COALITION",
+   "target": "SEN_SUB3",
+   "relation": "PRESSURE",
+   "details": "Budget asks; 2026 State of the State report",
+   "kind": "pressure",
+   "status": "probable",
+   "origin": "claude"
+  },
+  {
+   "source": "C_COALITION",
+   "target": "GOV_OFFICE",
+   "relation": "PRESSURE",
+   "details": "Petition: fund DOR in the January 10, 2027 budget",
+   "kind": "pressure",
+   "status": "probable",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "C_COALITION",
+   "relation": "PRESSURE",
+   "details": "Join the asks; DRC already holds the statewide pattern",
+   "kind": "pressure",
+   "status": "probable",
+   "origin": "claude"
+  },
+  {
+   "source": "C_DDS",
+   "target": "CONSUMER_CASE",
+   "relation": "MONEY",
+   "details": "Regional center clients only: job services funded during the wait (directive Sept 21, 2026)",
+   "kind": "money",
+   "status": "confirmed",
+   "origin": "claude"
+  },
+  {
+   "source": "CONSUMER_CASE",
+   "target": "C_SOCIAL",
+   "relation": "UNKNOWN",
+   "details": "Look-back of posts and replies: not yet run",
+   "kind": "unknown",
+   "status": "unverified",
+   "origin": "claude"
+  }
+ ]
+}

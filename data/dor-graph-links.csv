@@ -1,0 +1,47 @@
+﻿from,to,kind,label,evidence
+congress,ed,money,"Appropriation, about $3.5B a year nationally",CONFIRMED
+ed,director,money,"$386.9M FFY 2026 grant. Asked $100M more in reallotment, got $40.3M (PROBABLE)",CONFIRMED
+leg,director,money,General Fund $87.3M (2024-25); +$66M one-time in 2026-27,CONFIRMED
+dof,director,money,+$250M federal spending authority in 2025-26 (Section 28.00),CONFIRMED
+director,admin,money,"$250.4M case services budget, 2025-26",CONFIRMED
+admin,district,unknown,District allotment: no public figure,UNVERIFIED
+district,branch,unknown,Branch share: no public figure,UNVERIFIED
+branch,you,unknown,"Rides, phone, internet: late and disputed payments",UNVERIFIED
+admin,vendors,unknown,"Vendor payments: Open FI$Cal from 2024-25, not yet pulled",UNVERIFIED
+gov,director,authority,Appoints the Director,CONFIRMED
+gov,chhs,authority,Appoints the Secretary,CONFIRMED
+chhs,director,authority,Agency oversight,CONFIRMED
+ed,director,authority,Approves the State Plan; recovered $2.9M for a misreported match,CONFIRMED
+hhs,ed,authority,"Performs services at OSERS’ direction since June 15, 2026",CONFIRMED
+oig,ed,authority,Audit A23CA0140 (Sept 2024): RSA state teams down 20%,CONFIRMED
+leg,dof,authority,Budget Act,CONFIRMED
+director,vred,authority,,CONFIRMED
+director,policy,authority,,CONFIRMED
+director,counsel,authority,,CONFIRMED
+director,legcom,authority,,CONFIRMED
+vred,district,authority,Allotments and direction,CONFIRMED
+district,branch,authority,Team manager approvals,CONFIRMED
+branch,you,authority,Counselor decisions on the IPE,CONFIRMED
+auditor,director,authority,"Audit, on JLAC approval",CONFIRMED
+courts,counsel,authority,Doe (2024) forced the maintenance rule rewrite,CONFIRMED
+you,cap,pressure,Free advocacy; 83% of closed cases resolved for consumers,CONFIRMED
+cap,director,pressure,"Systemic findings: delays, unreachable staff",CONFIRMED
+you,reps,pressure,Constituent casework,CONFIRMED
+reps,auditor,pressure,Audit request through JLAC,CONFIRMED
+reps,leg,pressure,Budget hearing questions,CONFIRMED
+union,director,pressure,Must be told before counselor production goals change (MOU §17.1),CONFIRMED
+src,director,pressure,Advice; consumer satisfaction survey,CONFIRMED
+you,legcom,pressure,Records requests of October 12 and December 28,CONFIRMED
+you,doj,pressure,"ADA Title II / 504 complaint, 180 days",CONFIRMED
+you,courts,pressure,Records petition (Gilroy); writ; injunction only after a hearing,CONFIRMED
+you,ed,pressure,Complaint to RSA’s California liaison,CONFIRMED
+you,branch,pressure,Fair hearing request keeps services running (722(c)(7)),CONFIRMED
+chhs,chhsdep,authority,Undersecretary and deputy secretaries,CONFIRMED
+chhsdep,director,authority,Legislative and fiscal deputies carry DOR’s budget and bill positions,PROBABLE
+policycom,director,authority,"Bills and oversight hearings, not the budget",PROBABLE
+reps,policycom,pressure,Oversight hearing or bill request,PROBABLE
+coalition,leg,pressure,Budget asks; 2026 State of the State report,PROBABLE
+coalition,gov,pressure,"Petition: fund DOR in the January 10, 2027 budget",PROBABLE
+you,coalition,pressure,Join the asks; DRC already holds the statewide pattern,PROBABLE
+dds,you,money,"Regional center clients only: job services funded during the wait (directive Sept 21, 2026)",CONFIRMED
+you,social,unknown,Look-back of posts and replies: not yet run,UNVERIFIED

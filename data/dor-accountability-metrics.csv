@@ -1,0 +1,45 @@
+﻿metric,period,value,unit,evidence,source
+projected_resources,FFY 2026,379000000,dollars,CONFIRMED,https://cwdb.ca.gov/wp-content/uploads/sites/43/2025/12/2026-State-Plan-Mod-Title-IV.pdf
+projected_costs,FFY 2026,498000000,dollars,CONFIRMED,https://cwdb.ca.gov/wp-content/uploads/sites/43/2025/12/2026-State-Plan-Mod-Title-IV.pdf
+projected_shortfall,FFY 2026,119000000,dollars,CONFIRMED,https://cwdb.ca.gov/wp-content/uploads/sites/43/2025/12/2026-State-Plan-Mod-Title-IV.pdf
+counselors_employed,PY 2025,506,people,CONFIRMED,https://cwdb.ca.gov/wp-content/uploads/sites/43/2025/12/2026-State-Plan-Mod-Title-IV.pdf
+counselors_needed,PY 2025,585,people,CONFIRMED,https://cwdb.ca.gov/wp-content/uploads/sites/43/2025/12/2026-State-Plan-Mod-Title-IV.pdf
+consumers_per_counselor,PY 2025,233,ratio,CONFIRMED,https://cwdb.ca.gov/wp-content/uploads/sites/43/2025/12/2026-State-Plan-Mod-Title-IV.pdf
+case_services_budget,SFY 2024-25,249632000,dollars,CONFIRMED,https://publicaccessstorage.blob.core.usgovcloudapi.net/publicsitefiles/DOR%20Documents/Publications/DOR%20May%20Revision%202025-26.pdf
+case_services_budget,SFY 2025-26,250410000,dollars,CONFIRMED,https://publicaccessstorage.blob.core.usgovcloudapi.net/publicsitefiles/DOR%20Documents/Publications/DOR%20May%20Revision%202025-26.pdf
+people_served_planned,SFY 2024-25,156335,people,CONFIRMED,https://publicaccessstorage.blob.core.usgovcloudapi.net/publicsitefiles/DOR%20Documents/Publications/DOR%20May%20Revision%202025-26.pdf
+people_served_planned,SFY 2025-26,156400,people,CONFIRMED,https://publicaccessstorage.blob.core.usgovcloudapi.net/publicsitefiles/DOR%20Documents/Publications/DOR%20May%20Revision%202025-26.pdf
+new_plans_planned,SFY 2024-25,28450,plans,CONFIRMED,https://publicaccessstorage.blob.core.usgovcloudapi.net/publicsitefiles/DOR%20Documents/Publications/DOR%20May%20Revision%202025-26.pdf
+new_plans_planned,SFY 2025-26,30600,plans,CONFIRMED,https://publicaccessstorage.blob.core.usgovcloudapi.net/publicsitefiles/DOR%20Documents/Publications/DOR%20May%20Revision%202025-26.pdf
+successful_closures_planned,SFY 2024-25,9150,cases,CONFIRMED,https://publicaccessstorage.blob.core.usgovcloudapi.net/publicsitefiles/DOR%20Documents/Publications/DOR%20May%20Revision%202025-26.pdf
+successful_closures_planned,SFY 2025-26,9685,cases,CONFIRMED,https://publicaccessstorage.blob.core.usgovcloudapi.net/publicsitefiles/DOR%20Documents/Publications/DOR%20May%20Revision%202025-26.pdf
+grant_reduced_then_restored,FFY 2026,2901652,dollars,CONFIRMED,https://rsa.ed.gov/sites/default/files/CA-Rev-MOE-Deficit-Letter-2023.pdf
+cap_people_served,FFY 2025,464,people,CONFIRMED,https://rsa.ed.gov/webform/rsa_227_for_fy_2025/submissions/26414
+cap_service_conflicts,FFY 2025,347,cases,CONFIRMED,https://rsa.ed.gov/webform/rsa_227_for_fy_2025/submissions/26414
+cap_counselor_communication,FFY 2025,91,cases,CONFIRMED,https://rsa.ed.gov/webform/rsa_227_for_fy_2025/submissions/26414
+cap_all_issues_resolved,FFY 2025,172,cases,CONFIRMED,https://rsa.ed.gov/webform/rsa_227_for_fy_2025/submissions/26414
+cap_some_issues_resolved,FFY 2025,193,cases,CONFIRMED,https://rsa.ed.gov/webform/rsa_227_for_fy_2025/submissions/26414
+cap_dor_decision_appropriate,FFY 2025,6,cases,CONFIRMED,https://rsa.ed.gov/webform/rsa_227_for_fy_2025/submissions/26414
+reallotment_requested,FFY 2024,60000000,dollars,CONFIRMED,https://rsa.ed.gov/about/programs/vocational-rehabilitation-state-grants/reallotment-information
+reallotment_received,FFY 2024,29326633,dollars,CONFIRMED,https://rsa.ed.gov/about/programs/vocational-rehabilitation-state-grants/reallotment-information
+reallotment_requested,FFY 2025,70000000,dollars,CONFIRMED,https://rsa.ed.gov/about/programs/vocational-rehabilitation-state-grants/reallotment-information
+reallotment_received,FFY 2025,63975499,dollars,CONFIRMED,https://rsa.ed.gov/about/programs/vocational-rehabilitation-state-grants/reallotment-information
+reallotment_requested,FFY 2026,100000000,dollars,PROBABLE,https://rsa.ed.gov/about/programs/vocational-rehabilitation-state-grants/reallotment-information
+reallotment_received,FFY 2026,40311643,dollars,PROBABLE,https://rsa.ed.gov/about/programs/vocational-rehabilitation-state-grants/reallotment-information
+award_page_reallotment_received,FFY 2024,0,dollars,"CONFIRMED, conflicts with the reallotment table",https://rsa.ed.gov/award/h126a240005
+award_page_reallotment_received,FFY 2025,0,dollars,"CONFIRMED, conflicts with the reallotment table",https://rsa.ed.gov/award/h126a250005
+national_vr_funds_relinquished,FFY 2021,299000000,dollars,"CONFIRMED by research, OIG report",https://oig.ed.gov/sites/default/files/reports/2025-06/FY24-A23CA0140-9524v100508SECURED.pdf
+national_vr_funds_reallotted,FFY 2021,121400000,dollars,"CONFIRMED by research, OIG report",https://oig.ed.gov/sites/default/files/reports/2025-06/FY24-A23CA0140-9524v100508SECURED.pdf
+rsa_state_team_staff,May 2024,25,people,"CONFIRMED by research, OIG report",https://oig.ed.gov/sites/default/files/reports/2025-06/FY24-A23CA0140-9524v100508SECURED.pdf
+vr_participants,PY 2024,97864,people,PROBABLE,https://www.researchondisability.org/resource/2026-disability-statistics-compendium-adsc/section-14-vocational-rehabilitation-compendium-2026
+vr_exits,PY 2024,23601,people,PROBABLE,https://www.researchondisability.org/resource/2026-disability-statistics-compendium-adsc/section-14-vocational-rehabilitation-compendium-2026
+vr_employed_q2_after_exit,PY 2024,9757,people,PROBABLE,https://www.researchondisability.org/resource/2026-disability-statistics-compendium-adsc/section-14-vocational-rehabilitation-compendium-2026
+vr_median_q2_earnings,PY 2024,7887.23,dollars,PROBABLE,https://www.researchondisability.org/resource/2026-disability-statistics-compendium-adsc/section-14-vocational-rehabilitation-compendium-2026
+vr_participants,PY 2022,76481,people,PROBABLE,https://www.researchondisability.org/resource/2026-disability-statistics-compendium-adsc/section-14-vocational-rehabilitation-compendium-2026
+vr_employed_q2_after_exit,PY 2022,9702,people,PROBABLE,https://www.researchondisability.org/resource/2026-disability-statistics-compendium-adsc/section-14-vocational-rehabilitation-compendium-2026
+vr_measurable_skill_gains_rate,PY 2022,28.6,percent,PROBABLE,https://www.researchondisability.org/resource/2026-disability-statistics-compendium-adsc/section-14-vocational-rehabilitation-compendium-2026
+vr_measurable_skill_gains_rate,PY 2024,23.9,percent,PROBABLE,https://www.researchondisability.org/resource/2026-disability-statistics-compendium-adsc/section-14-vocational-rehabilitation-compendium-2026
+fiscal_onboarding_completed,2024-06-30,,date,"CONFIRMED by research, State Auditor 2025-039",https://www.auditor.ca.gov/reports/2025-039/
+san_diego_county_consumers,SFY 2024,9457,people,CONFIRMED,https://data.chhs.ca.gov/organization/department-of-rehabilitation
+san_diego_county_consumers,SFY 2020,5818,people,CONFIRMED,https://data.chhs.ca.gov/organization/department-of-rehabilitation
+statewide_consumers_sum_of_counties,SFY 2024,117613,people,CONFIRMED,https://data.chhs.ca.gov/organization/department-of-rehabilitation

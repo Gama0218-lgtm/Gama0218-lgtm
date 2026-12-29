@@ -25,6 +25,7 @@ const PLOT_H = H - PAD.top - PAD.bottom;
 // Ω ≥ 115.5 manuscript target line is visible and certified points don't clip.
 const Y_MIN = 70;
 const Y_MAX = 116;
+const OMEGA_TARGET = 115.5; // submission-ready manuscript target
 
 const ACT_TINT = {
   teal:   "rgba(46, 196, 182, 0.10)",
@@ -190,6 +191,16 @@ export default function OmegaCLSTrendTab() {
             CHAPTER NUMBER
           </text>
 
+          {/* SUBMISSION TARGET LINE — Ω = 115.5 */}
+          <line
+            x1={PAD.left} x2={W - PAD.right}
+            y1={yFor(OMEGA_TARGET)} y2={yFor(OMEGA_TARGET)}
+            stroke="#efb344" strokeWidth="1.8" strokeDasharray="2 4" opacity="0.85"
+          />
+          <text x={W - PAD.right - 4} y={yFor(OMEGA_TARGET) - 4} textAnchor="end" fontSize="10" fill="#efb344" fontFamily="ui-monospace, monospace" fontWeight="700">
+            Ω target {OMEGA_TARGET} · submission ready
+          </text>
+
           {/* REFERENCE MEAN LINES */}
           <line
             x1={PAD.left} x2={W - PAD.right}
@@ -267,6 +278,7 @@ export default function OmegaCLSTrendTab() {
           <span><span style={swatch("#a87bdb")} />CLS (chapter coherence)</span>
           <span><span style={{ ...swatch("transparent"), border: "2px solid #e0524e", width: 8, height: 8 }} />red dot · Ω dip ≥ {OMEGA_DIP} or CLS dip ≥ {CLS_DIP} below mean</span>
           <span><span style={{ ...swatch("transparent"), borderTop: "2px dashed #1ec9b0", width: 14, height: 0, marginRight: 6 }} />reference mean</span>
+          <span><span style={{ ...swatch("transparent"), borderTop: "2px dotted #efb344", width: 14, height: 0, marginRight: 6 }} />Ω {OMEGA_TARGET} submission target</span>
         </div>
       </div>
 

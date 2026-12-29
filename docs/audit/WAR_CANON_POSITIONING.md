@@ -157,16 +157,21 @@ sprint pipeline are all aligned to deliver.
 
 | Sprint | After-state Ω̄ | Gap to 115.5 | Manuscript-level milestone |
 | --- | ---: | ---: | --- |
-| Baseline (v12)        | 104.94 | 10.56 | All chapters GOLD or above |
-| **S1 done (Ch.01)**   | **107.51** | **7.99** | First chapter past 112 ★ |
-| S2 (artifacts)        | ≈ 107.80 | 7.70 | Critical errors 5 → 1 |
-| S3 (structural / dups)| ≈ 108.30 | 7.20 | Ch.9/10 + DUP-001/002/003 resolved |
-| S4 (expansion)        | ≈ 109.10 | 6.40 | GOLD+ chapter count 16 → 18+ |
-| S5 (Act III SII)      | ≈ 110.40 | 5.10 | CL-MoE 0.847 → 0.979 (crossover) |
-| S6 (restraint)        | ≈ 112.00 | 3.50 | Pulitzer Vector 80.7 → 87.0 |
+| v12 pre-audit baseline| 104.94     | 10.56      | All chapters GOLD or above |
+| **v13 audit baseline**| **107.34** | **8.16**   | The state this PR is built on |
+| **S1 done (Ch.01)**   | **107.51** | **7.99**   | First chapter past 112 ★ |
+| S2 (opening run Ch.2-6) | ≈ 108.21 | ≈ 7.29    | 6 / 45 chapters past 112 |
+| S3 (structural / dups)| ≈ 108.80   | 6.70       | Ch.9/10 + DUP-001/002/003 resolved |
+| S4 (expansion)        | ≈ 109.60   | 5.90       | GOLD+ chapter count 16 → 18+ |
+| S5 (Act III SII)      | ≈ 110.90   | 4.60       | CL-MoE 0.847 → 0.979 (crossover) |
+| S6 (restraint)        | ≈ 112.50   | 3.00       | Pulitzer Vector 80.7 → 87.0 |
 | **TARGET**            | **≥ 115.50** | **0.00** | Submission ready · canon-defensible |
 
-The S1 lift of +2.57 against the baseline is on-trajectory. The remaining
-~8 pts are distributed across S2-S6 with no single sprint carrying more
-than ~2 pts of expected lift — a healthy load curve rather than a
-hero-sprint plan.
+The S1 lift against the **v13 audit baseline** (the correct comparison
+for this PR) is **+0.17** — small by construction, since Ch.01 is one of
+45 chapters. Against the older v12 baseline of 104.94, the lift reads
++2.57, but that mixes the v12→v13 audit-cycle correction with the CR-1.0
+work and overstates what this PR alone accomplished. The remaining
+~8 pts to target are distributed across S2-S6 with no single sprint
+carrying more than ~2 pts of expected lift — a healthy load curve
+rather than a hero-sprint plan.

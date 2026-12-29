@@ -379,14 +379,26 @@ for the source workbook.
 
 ### Manuscript-level impact
 - **Manuscript Ω̄ target raised:** ≥ 115.5 (was implicit "≥ 105 across all").
-- **Current gap to target:** 7.51 pts (was 10.56 at v12 baseline).
+- **Current gap to target:** **7.99 pts** (= 115.5 − 107.51). Ch.01's cert
+  lifted the mean by +0.17 against the v13 audit baseline of 107.34; the
+  larger "+2.57 from 104.94" figure is against the v12 baseline from
+  before the audit, not the state this PR built on.
 - **6-sprint plan** booked to drive the rest of the chapters through CR
   cycles (S1 done; S2-S6 queued).
 
-### New audit flags (folded into §6)
+### New audit flags (additions to the open-flag list, extending §6)
+
+The §6 table above was framed around the 9 flags open at the 2026-05-28
+baseline — "Active audit flags (9)". With this addendum the open-flag
+count becomes **12**, with the three DUP findings below joining the
+existing list:
+
 - **DUP-001 · Ch.17 ↔ Ch.18** — 90% overlap, 4,729 words at risk, CLS + BIS hit · UNRESOLVED 🔴
 - **DUP-002 · Ch.14 ↔ Ch.22** — 86% overlap · UNRESOLVED 🔴
 - **DUP-003 · Ch.26 ↔ Ch.27** — 67% overlap · UNRESOLVED 🟡
+
+Additional open items surfaced by the CR-1.0 pass that are tracked but
+sit outside the formal flag count:
 - Ch.34 artifact (`LITCENTRAL_PASS2` trailing line) · OPEN 🔴
 - Ch.24 artifact (`2/2` page number) · OPEN 🔴
 - Ch.36 underweight (3,706 w → ~4,500 w target) · OPEN 🟠
@@ -398,8 +410,9 @@ structural finding and should be paired with it in S3.
 ### What the Ω/CLS Trend tab now shows
 Ch.01 jumps from the floor band (105-106) to **the highest point on the
 chart at 113.35**, well above the 107.34 manuscript mean and approaching
-the 115.5 submission-ready target line. Y-axis ceiling raised to 116 so
-the certified point and the target line both render.
+the **Ω = 115.5 submission target line** (rendered as a dashed gold rule
+with label). Y-axis ceiling raised to 116 so the certified point and the
+target line both render.
 
 ---
 

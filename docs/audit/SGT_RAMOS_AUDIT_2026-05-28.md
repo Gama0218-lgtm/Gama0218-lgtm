@@ -365,3 +365,71 @@ Synthesizing Ω + PV + SSI + MPE against the framework's own ranges:
 indices in this report are internal diagnostic outputs and must be
 labelled as such in any agent, academic, or award-facing context until
 the Three-Gate validation programme completes.*
+
+---
+
+## 10 · CR-1.0 DELTA addendum (2026-06-18)
+
+**Ch.01 *The Sacred Mountain Revelation* — CERTIFIED ★.** Ω = **113.35**
+(up from 106 baseline), all 8 CR-1.0 benchmarks pass at the strict ≥ 112
+cutoff. First chapter through the Certified Revision pipeline. See
+[`SGT_RAMOS_CR1_DELTA_Ch01.md`](./SGT_RAMOS_CR1_DELTA_Ch01.md) for the full
+brief and [`SGT_RAMOS_CR1_DELTA_Omega_Ch01_CERTIFIED.xlsx`](./SGT_RAMOS_CR1_DELTA_Omega_Ch01_CERTIFIED.xlsx)
+for the source workbook.
+
+### Manuscript-level impact
+- **Manuscript Ω̄ target raised:** ≥ 115.5 (was implicit "≥ 105 across all").
+- **Current gap to target:** **7.99 pts** (= 115.5 − 107.51). Ch.01's cert
+  lifted the mean by +0.17 against the v13 audit baseline of 107.34; the
+  larger "+2.57 from 104.94" figure is against the v12 baseline from
+  before the audit, not the state this PR built on.
+- **6-sprint plan** booked to drive the rest of the chapters through CR
+  cycles (S1 done; S2-S6 queued).
+
+### New audit flags (additions to the open-flag list, extending §6)
+
+The §6 table above was framed around the 9 flags open at the 2026-05-28
+baseline — "Active audit flags (9)". With this addendum the open-flag
+count becomes **12**, with the three DUP findings below joining the
+existing list:
+
+- **DUP-001 · Ch.17 ↔ Ch.18** — 90% overlap, 4,729 words at risk, CLS + BIS hit · UNRESOLVED 🔴
+- **DUP-002 · Ch.14 ↔ Ch.22** — 86% overlap · UNRESOLVED 🔴
+- **DUP-003 · Ch.26 ↔ Ch.27** — 67% overlap · UNRESOLVED 🟡
+
+Additional open items surfaced by the CR-1.0 pass that are tracked but
+sit outside the formal flag count:
+- Ch.34 artifact (`LITCENTRAL_PASS2` trailing line) · OPEN 🔴
+- Ch.24 artifact (`2/2` page number) · OPEN 🔴
+- Ch.36 underweight (3,706 w → ~4,500 w target) · OPEN 🟠
+
+The Ch.9/10 700-line duplication remains the headline CRITICAL flag, but it
+is no longer alone — DUP-001 (Ch.17/18 at 90%) is the next-highest-risk
+structural finding and should be paired with it in S3.
+
+### What the Ω/CLS Trend tab now shows
+Ch.01 jumps from the floor band (105-106) to **the highest point on the
+chart at 113.35**, well above the 107.34 manuscript mean and approaching
+the **Ω = 115.5 submission target line** (rendered as a dashed gold rule
+with label). Y-axis ceiling raised to 116 so the certified point and the
+target line both render.
+
+---
+
+## 11 · Opening-run projection (Ch.1-6) — pre-S2
+
+Modeled forecast for the first-impression cluster (Ch.1-6 at the
+CR-1.0 ≥ 112 floor). See [`SGT_RAMOS_CR1_OPENING_MOCK_Ch02-06.md`](./SGT_RAMOS_CR1_OPENING_MOCK_Ch02-06.md)
+for the per-chapter sprint scope, lift methodology, and confidence bands.
+
+| | Ω | Notes |
+| --- | ---: | --- |
+| Opening-run baseline (mean Ch.1-6) | 107.00 | v13 audit |
+| **Projected post-CR-1.0 mean** | **113.49** | All six chapters above 112 floor |
+| Highest projected | 114.50 | Ch.05 *Ghost Protocol* |
+| Lowest projected  | 112.40 | Ch.02 *Descent Into Baptism* (highest-yield, highest-cost) |
+| Sprint effort     | ~2 weeks | 2 LOW + 3 MED chapters, parallel-trackable |
+
+Only Ch.01 (113.35) is actually certified. Ch.2-6 values in the linked
+brief are projections; live data (`src/lib/chapterScores.js`) holds them
+at v13 baseline until real CR delta workbooks land.

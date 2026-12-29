@@ -2,13 +2,13 @@
 
 Uses ``doc_id`` as the document ``_id`` so re-ingestion is idempotent and
 re-runs update in place rather than duplicating records. The index mapping
-must exist before running this (see ``elasticsearch/mappings/``).
+must exist before running this (see ``ramos_es/mappings/``).
 
 Usage:
-    python -m elasticsearch.pipelines.bulk_ingest \
+    python -m ramos_es.pipelines.bulk_ingest \
         --input manuscript_with_embeddings.json \
         --index ramos-manuscript \
-        --config elasticsearch/config/config.yaml
+        --config ramos_es/config/config.yaml
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 from typing import Any, Iterable
 
-from elasticsearch.pipelines._common import PIPELINE_VERSION, load_config
+from ramos_es.pipelines._common import PIPELINE_VERSION, load_config
 
 
 def _build_client(es_config: dict[str, Any]):
@@ -59,7 +59,8 @@ def bulk_ingest(input_json: str, index: str, config_path: str, chunk_size: int =
     if not client.indices.exists(index=index):
         raise SystemExit(
             f"Index {index!r} does not exist. Create it first by PUTting "
-            f"elasticsearch/mappings/{index}.json"
+            f"ramos_es/mappings/{index}.json "
+            f"(or run `python -m ramos_es.pipelines.create_indices` to template dims from config)."
         )
 
     with open(input_json, "r", encoding="utf-8") as f:
@@ -96,7 +97,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--index", required=True)
     parser.add_argument(
         "--config",
-        default="elasticsearch/config/config.yaml",
+        default="ramos_es/config/config.yaml",
         help="Path to config.yaml",
     )
     parser.add_argument("--chunk-size", type=int, default=200)

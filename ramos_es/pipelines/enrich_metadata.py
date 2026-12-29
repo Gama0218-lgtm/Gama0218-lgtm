@@ -10,9 +10,9 @@ Linguistic-integrity rule: enrichment NEVER modifies the ``text`` or
 ``text_hash`` fields. It only adds analytic metadata.
 
 Usage:
-    python -m elasticsearch.pipelines.enrich_metadata \
+    python -m ramos_es.pipelines.enrich_metadata \
         --index ramos-manuscript \
-        --config elasticsearch/config/config.yaml \
+        --config ramos_es/config/config.yaml \
         --stages ner readability
 """
 
@@ -24,7 +24,7 @@ import re
 import sys
 from typing import Any, Iterable
 
-from elasticsearch.pipelines._common import (
+from ramos_es.pipelines._common import (
     PIPELINE_VERSION,
     load_config,
     utc_now_iso,
@@ -199,7 +199,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--index", required=True)
     parser.add_argument(
         "--config",
-        default="elasticsearch/config/config.yaml",
+        default="ramos_es/config/config.yaml",
     )
     parser.add_argument(
         "--stages",

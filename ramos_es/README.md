@@ -62,26 +62,31 @@ Enriched corpus → forensic queries
 ## Quick Start
 
 ```bash
-pip install -r requirements.txt
-cp config/config.example.yaml config/config.yaml
-# Edit config/config.yaml with your Elasticsearch endpoint and API keys
+pip install -r ramos_es/requirements.txt
+cp ramos_es/config/config.example.yaml ramos_es/config/config.yaml
+# Edit ramos_es/config/config.yaml with your Elasticsearch endpoint and API keys
 
-python pipelines/extract_manuscript.py --input manuscript.docx --output manuscript_structured.json
-python pipelines/generate_embeddings.py --input manuscript_structured.json --output manuscript_with_embeddings.json
-python pipelines/bulk_ingest.py --input manuscript_with_embeddings.json --index ramos-manuscript
-python pipelines/enrich_metadata.py --index ramos-manuscript
+# From the repository root:
+python -m ramos_es.pipelines.create_indices --config ramos_es/config/config.yaml
+python -m ramos_es.pipelines.extract_manuscript  --input manuscript.docx --output manuscript_structured.json
+python -m ramos_es.pipelines.generate_embeddings --input manuscript_structured.json --output manuscript_with_embeddings.json
+python -m ramos_es.pipelines.bulk_ingest         --input manuscript_with_embeddings.json --index ramos-manuscript
+python -m ramos_es.pipelines.enrich_metadata     --index ramos-manuscript
 ```
 
-Then load the index mappings via Elasticsearch Dev Tools:
+Alternatively, create indices by hand in Elasticsearch Dev Tools (each PUT body
+is the matching file under `ramos_es/mappings/`; `create_indices.py` is only
+needed if you want the mapping's `dense_vector.dims` auto-set from your
+configured embedding model — see [Embedding Model](#embedding-model)):
 
 ```
-PUT /ramos-manuscript            (mappings/ramos-manuscript.json)
-PUT /ramos-behavioral-vectors    (mappings/ramos-behavioral-vectors.json)
-PUT /ramos-historical-evidence   (mappings/ramos-historical-evidence.json)
-PUT /ramos-corpus-comparison     (mappings/ramos-corpus-comparison.json)
-PUT /ramos-citation-network      (mappings/ramos-citation-network.json)
-PUT /ramos-stylometry            (mappings/ramos-stylometry.json)
-PUT /ramos-identity-analysis     (mappings/ramos-identity-analysis.json)
+PUT /ramos-manuscript            (ramos_es/mappings/ramos-manuscript.json)
+PUT /ramos-behavioral-vectors    (ramos_es/mappings/ramos-behavioral-vectors.json)
+PUT /ramos-historical-evidence   (ramos_es/mappings/ramos-historical-evidence.json)
+PUT /ramos-corpus-comparison     (ramos_es/mappings/ramos-corpus-comparison.json)
+PUT /ramos-citation-network      (ramos_es/mappings/ramos-citation-network.json)
+PUT /ramos-stylometry            (ramos_es/mappings/ramos-stylometry.json)
+PUT /ramos-identity-analysis     (ramos_es/mappings/ramos-identity-analysis.json)
 ```
 
 ## Provenance and Reproducibility
@@ -102,7 +107,9 @@ This means any record can be traced from its forensic claim back to the exact li
 Primary: OpenAI `text-embedding-3-small` (1536 dims).
 Secondary/experimental: `all-MiniLM-L6-v2` (384 dims), `bge-large-en` (1024 dims), `e5-large-v2` (1024 dims).
 
-The architecture is model-agnostic — embeddings can be regenerated later without rebuilding the corpus. Each document records the embedding model used so heterogeneous embedding sets can coexist in the same index for comparison studies.
+The mapping JSONs under `ramos_es/mappings/` ship with `dense_vector.dims: 1536` (the primary model's size). To use a different model, set `embedding.provider`/`embedding.*_model` in `config.yaml` and create indices via `python -m ramos_es.pipelines.create_indices` — it loads the same mapping JSONs, overrides every `dense_vector.dims` to match the configured model, and PUTs the result. The mapping files on disk stay valid for `curl -X PUT -d @file.json` if you prefer that path for the 1536-dim case.
+
+The architecture is model-agnostic — embeddings can be regenerated later without rebuilding the corpus. Each document records the embedding model used so heterogeneous embedding sets can coexist across indices for comparison studies.
 
 ## Research Sources Cross-Referenced
 

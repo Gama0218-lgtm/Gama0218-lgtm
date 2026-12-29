@@ -6,10 +6,10 @@ original .docx paragraph string. All counters and feature extractors operate
 on copies.
 
 Usage:
-    python -m elasticsearch.pipelines.extract_manuscript \
+    python -m ramos_es.pipelines.extract_manuscript \
         --input manuscript.docx \
         --output manuscript_structured.json \
-        [--config elasticsearch/config/config.yaml]
+        [--config ramos_es/config/config.yaml]
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ except ImportError as exc:
     print("python-docx not installed. Run: pip install python-docx", file=sys.stderr)
     raise
 
-from elasticsearch.pipelines._common import (
+from ramos_es.pipelines._common import (
     CHAPTER_PATTERN,
     ExtractionContext,
     PIPELINE_VERSION,

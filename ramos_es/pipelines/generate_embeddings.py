@@ -9,7 +9,7 @@ verbatim. No casefolding, stemming, stopword removal, or unicode
 normalization is performed before embedding.
 
 Usage:
-    python -m elasticsearch.pipelines.generate_embeddings \
+    python -m ramos_es.pipelines.generate_embeddings \
         --input manuscript_structured.json \
         --output manuscript_with_embeddings.json \
         --provider openai --model text-embedding-3-small
@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 from typing import Any, Iterable
 
-from elasticsearch.pipelines._common import (
+from ramos_es.pipelines._common import (
     PIPELINE_VERSION,
     chunked,
     utc_now_iso,

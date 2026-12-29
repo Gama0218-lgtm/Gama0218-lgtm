@@ -43,7 +43,7 @@ class ExtractionEndToEndTests(unittest.TestCase):
         return str(path)
 
     def test_extract_preserves_text_and_assigns_chapters(self):
-        from elasticsearch.pipelines.extract_manuscript import extract_manuscript
+        from ramos_es.pipelines.extract_manuscript import extract_manuscript
 
         fixture = self._make_fixture()
         out_path = Path(fixture).with_suffix(".json")

@@ -4,13 +4,13 @@ These tests are deliberately strict — if any of them fail, embeddings and
 analytics downstream will be measuring a sanitized abstraction instead of
 the actual manuscript. Run with:
 
-    python -m unittest discover -s elasticsearch/tests -t .
+    python -m unittest discover -s ramos_es/tests -t .
 """
 
 import hashlib
 import unittest
 
-from elasticsearch.pipelines import _common as C
+from ramos_es.pipelines import _common as C
 
 
 CHICANO_SAMPLE = (
